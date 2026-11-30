@@ -215,6 +215,7 @@ func _ready() -> void:
 	menu.room_pressed.connect(func(): get_tree().change_scene_to_file("res://lobby.tscn"))
 	# bažina v noci (prototyp nové mapy) – samostatná scéna, Esc vrací sem
 	menu.swamp_pressed.connect(func(): get_tree().change_scene_to_file("res://swamp.tscn"))
+	menu.poolrooms_pressed.connect(func(): get_tree().change_scene_to_file("res://poolrooms.tscn"))
 	_setup_network()
 	_apply_look()
 	mode = ModeScript.new()

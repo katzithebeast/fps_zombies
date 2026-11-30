@@ -109,7 +109,8 @@ func setup(m: Node3D) -> void:
 	waves.max_rounds = mission.max_rounds
 	if OS.get_environment("SWAMP_NOZOMBIES") == "1": waves.mode = "off"      # snímky v kontejneru
 	if waves.alpha:
-		waves.alpha.enabled = mission.wants_alpha or m.rng.randf() < 0.15
+		var bonus: float = m.get("alpha_bonus") if m.get("alpha_bonus") != null else 0.15
+		waves.alpha.enabled = mission.wants_alpha or m.rng.randf() < bonus
 	boat_mode = m.get("boat") != null
 	if boat_mode:
 		_radio_act = {}
@@ -227,7 +228,7 @@ func mission_complete() -> void:
 		radio("Centrála: Výborně, máme to. Vraťte se k člunu a nastartujte motor.", 7.0)
 		return
 	_radio_act.on = true
-	radio("Centrála: Výborně, máme to. Vraťte se k vysílačce u výsadku a zavolejte vrtulník.", 7.0)
+	radio("Centrála: Výborně, máme to. Vraťte se k vysílačce u služebního vchodu." if main.get("indoor") else "Centrála: Výborně, máme to. Vraťte se k vysílačce u výsadku a zavolejte vrtulník.", 7.0)
 
 func player_died() -> void:
 	if state == "done" or state == "failed": return
@@ -374,7 +375,8 @@ func _process(dt: float) -> void:
 			if boat_mode: return
 			_update_heli(dt)
 			var e: Vector3 = main.extraction_point()
-			if Vector2(player.global_position.x - e.x, player.global_position.z - e.z).length() < BOARD_R and not waves._dead:
+			var br := 2.2 if main.get("indoor") else BOARD_R
+			if Vector2(player.global_position.x - e.x, player.global_position.z - e.z).length() < br and not waves._dead:
 				_finish(true)
 	_update_ui()
 
@@ -450,6 +452,13 @@ func _call_heli() -> void:
 	state = "wait_heli"
 	_radio_act.on = false
 	if main.get("radio_node"): show_item(main.radio_node, 4.0, Callable(), true, Vector3(0.1, -0.35, 0.12))
+	if main.get("indoor"):
+		# v budově: služební východ se odemkne za chvíli, tým se do té doby brání u něj
+		state = "wait_heli"
+		_heli_t = float(OS.get_environment("HLADINA_HELI_T")) if OS.get_environment("HLADINA_HELI_T") != "" else HELI_WAIT
+		radio("Centrála: Rozumím, otevíráme vám služební východ, %d sekund. Držte se u dveří." % int(_heli_t), 7.0)
+		waves.surge(8)
+		return
 	_heli_t = float(OS.get_environment("HLADINA_HELI_T")) if OS.get_environment("HLADINA_HELI_T") != "" else HELI_WAIT
 	snd("res://audio/radio/radio_click.wav", -2.0)
 	radio("Centrála: Rozumím, vrtulník je na cestě, odhad %d sekund. Držte se u výsadku." % int(_heli_t), 7.0)
@@ -496,6 +505,10 @@ func _update_heli(_dt: float) -> void:
 
 func _heli_arrive() -> void:
 	state = "board"
+	if main.get("indoor"):
+		if main.has_method("on_extract_open"): main.on_extract_open()
+		radio("Centrála: Východ je otevřený, rychle ven!", 5.0)
+		return
 	radio("Pilot: Jsme nad vámi! Do světla, rychle!", 5.0)
 
 func _finish(ok: bool) -> void:
@@ -588,9 +601,9 @@ func _update_ui() -> void:
 		"wait_nav": s += "  příprava…"
 		"active":
 			for l in mission.lines(): s += "  • %s\n" % l
-		"extract": s += "  • Úkol splněn\n" + ("  • Vrať se k člunu a nastartuj motor\n" if boat_mode else "  • Zavolej vrtulník z vysílačky u výsadku\n")
-		"wait_heli": s += ("  • Motor se zahřívá – braň člun %d s\n" if boat_mode else "  • Vrtulník za %d s – drž se u výsadku\n") % ceili(maxf(_heli_t, 0.0))
-		"board": s += "  • Nastup do člunu a odjeď!\n" if boat_mode else "  • Vrtulník je tu – běž do světla!\n"
+		"extract": s += "  • Úkol splněn\n" + ("  • Vrať se k člunu a nastartuj motor\n" if boat_mode else ("  • Ohlas se vysílačkou u služebního vchodu\n" if main.get("indoor") else "  • Zavolej vrtulník z vysílačky u výsadku\n"))
+		"wait_heli": s += ("  • Motor se zahřívá – braň člun %d s\n" if boat_mode else ("  • Východ se otevře za %d s – drž se u dveří\n" if main.get("indoor") else "  • Vrtulník za %d s – drž se u výsadku\n")) % ceili(maxf(_heli_t, 0.0))
+		"board": s += "  • Nastup do člunu a odjeď!\n" if boat_mode else ("  • Východ je otevřený – ven!\n" if main.get("indoor") else "  • Vrtulník je tu – běž do světla!\n")
 	var keys := "[T] zaměřovač %s" % ("zap" if tracker else "vyp")
 	if carrying: keys += "   [G] položit"
 	_obj.text = s + "\n" + keys
@@ -771,7 +784,7 @@ func _run_autotest(dt: float) -> void:
 				_goto(main.boat_act)
 				_test_e = true
 			else:
-				_goto(main.extraction_point() + Vector3(2, 0, 0))
+				_goto(main.extraction_point() + (Vector3(0.6, 0, 0) if main.get("indoor") else Vector3(2, 0, 0)))
 
 # ------------------------------------------------------------------ testovací panel (F3)
 # Přepnutí mise (stejná / nová mapa), teleport ke všem cílům a cheaty na kontrolu.

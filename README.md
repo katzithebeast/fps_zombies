@@ -298,6 +298,16 @@ nedíváš. Zamrzne, když je v záběru a nezakrytý a zároveň na něj svít�
 Plíží se po navigaci a čvachtá. U hráče udeří (45), ponoří se a vynoří se jinde. Má 2400 HP a po každé ztracené třetině uteče pod hladinu;
 zabitý padne do bahna. `SWAMP_ALPHA_T=3` = vynoří se hned (test).
 
+### Poolrooms – náhodně generované (experiment, `scripts/poolrooms.gd`, `poolrooms.tscn`)
+V menu „Poolrooms – random (experiment)“. Dědí z bažiny hráče, bodycam/VHS, zombie, mise a panel F3; vlastní je jen svět.
+Mřížka 5 × 5 místností po 14 m: bludiště (náhodná kostra + smyčky) určí průchody, některé místnosti splynou do haly.
+Typy: bazén (hloubka 1,4–2,8 m, žebřík, čára na dně, hloubka napsaná na okraji), hala se sloupy (strop 5–7,5 m), šatna
+se skříňkami, prázdná místnost. Většina místností stojí ve vodě po kotníky, některé jsou suché. Zářivky svítí / blikají / nesvítí;
+asi v pětině výjezdů je **výpadek proudu** (jen nouzová zelená světla, baterka). Odchází se služebním východem
+(vysílačka u dveří, 45 s obrana, pak dveře zezelenají). Mise: posádka, vyčištění, náklad (bedny v bazénech), sondy.
+Testy: `POOL_DARK=1` vynutí výpadek proudu; `SWAMP_SEED`, `HLADINA_MISSION` a ostatní jako v bažině. Ruční mapa bazénů zůstává beze změny
+(plán: finále a bossfight).
+
 ### Mise (`scripts/missions/`)
 Při každém výjezdu se náhodně vybere jedna mise (vynutit: `HLADINA_MISSION=crew|clear|cargo|probes|alpha`).
 Úkol je vlevo nahoře, u předmětů se drží **E**, **T** zapíná zaměřovač (pípá rychleji, čím blíž je cíl; když se díváš

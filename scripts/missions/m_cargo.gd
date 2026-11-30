@@ -16,6 +16,17 @@ func _init() -> void:
 
 func place() -> void:
 	var th: Dictionary = main.mission_theme()
+	if not th.has("wreck"):
+		# bez vraku (poolrooms): bedny plavou v bazénech po mapě
+		brief = "Kurýr s nákladem z laboratoře tu zmizel. Bedny skončily ve vodě, poznáte je podle zelených světel. Doneste všechny tři k vysílačce."
+		for p in main.mission_points(COUNT, {"where": "water", "min_spawn": 16.0, "sep": 12.0}):
+			var n0: Node3D = director.place_model(main, th.cargo, 0.95, Vector3.ZERO, main.rng.randf() * TAU)
+			_chemlight(n0)
+			var c0 := {"node": n0, "pos": p, "done": false, "ph": main.rng.randf() * TAU}
+			c0.act = director.add_action(p, "Vzít bednu", 0.8, _pick.bind(c0), true, 2.6)
+			cases.append(c0)
+			_settle(c0, p)
+		return
 	var pts: Array = main.mission_points(1, {"where": "water", "min_spawn": 38.0, "clear": 6.0})
 	if pts.is_empty(): pts = main.mission_points(1, {"where": "any", "min_spawn": 30.0, "clear": 4.0})
 	wreck_pos = pts[0]
