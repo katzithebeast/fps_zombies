@@ -17,9 +17,9 @@ const WET_FLOOR := -0.3          # voda po kotníky
 const DRY_FLOOR := 0.04          # suchá místnost těsně nad hladinou (schod 0,34 m zvládnou i zombie)
 const UP_Y := 2.6                # podlaha horního patra
 const STAIR_RUN := 8.0
-const C_TILE := Color(0.955, 0.965, 0.955)
-const C_FLOOR := Color(0.93, 0.95, 0.94)
-const C_CEIL := Color(0.90, 0.915, 0.91)
+const C_TILE := Color(0.86, 0.85, 0.79)       # zašedlé, zažloutlé kachle (jako statická mapa ve tmě)
+const C_FLOOR := Color(0.78, 0.77, 0.71)
+const C_CEIL := Color(0.62, 0.61, 0.57)
 const C_POOL := Color(0.64, 0.86, 0.93)
 const C_BLUE := Color(0.07, 0.20, 0.46)
 const C_GREEN := Color(0.55, 0.78, 0.68)
@@ -80,14 +80,16 @@ func _ready() -> void:
 	if OS.get_environment("POOL_DRAINED") == "1" and not main_pool.is_empty(): set_drain_level(float(main_pool.pool_floor) + 0.05)      # test: vypuštěný bazén
 	_build_spawn_room()
 	_build_slide()
+	_dress()
 	_build_sound()
 	_build_player()
 	if flashlight:
 		# bílé kachle odrážejí mnohem víc než bažina: slabší, ale delší kužel
-		flashlight.visible = power_out
-		flashlight.light_energy = 4.5
-		flashlight.spot_range = 24.0
-		flashlight.light_volumetric_fog_energy = 0.3
+		flashlight.visible = true
+		flashlight.light_energy = 6.0
+		flashlight.spot_range = 22.0
+		flashlight.light_specular = 0.3
+		flashlight.light_volumetric_fog_energy = 0.25
 	_build_post()
 	_build_hud()
 	if player:
@@ -105,7 +107,7 @@ func _ready() -> void:
 		if OS.get_environment("POOL_SLIDE_TEST") == "1" and not slide.is_empty():
 			get_tree().create_timer(3.0).timeout.connect(_ride_slide)
 			get_tree().create_timer(9.0).timeout.connect(func(): print("TOBOGÁN: hráč ", player.global_position.snapped(Vector3.ONE * 0.1), " konec ", (slide.end as Vector3).snapped(Vector3.ONE * 0.1), " plave ", player.swimming))
-		_say("Poolrooms (experiment)" + (" – výpadek proudu, F baterka" if power_out else "") + ". E použít, T zaměřovač, F3 test, Esc menu.")
+		_say("Poolrooms (experiment)" + (" – výpadek proudu" if power_out else "") + ". E použít, F baterka, T zaměřovač, F3 test, Esc menu.")
 	elif OS.get_environment("HLADINA_MISSION") != "":
 		missions = Director.new()
 		add_child(missions)
@@ -338,8 +340,8 @@ func _make_tile_mat() -> void:
 		tile_mat.set_shader_parameter(p[0], load("res://textures/" + p[1]))
 	tile_mat.set_shader_parameter("hall_rect", Vector4(-_half, _half, -_half, _half))
 	tile_mat.set_shader_parameter("sun_slope", Vector2(0.05, 0.08))
-	tile_mat.set_shader_parameter("caustic_strength", 0.7)
-	tile_mat.set_shader_parameter("bounce_strength", 0.05)
+	tile_mat.set_shader_parameter("caustic_strength", 0.0)      # žádné světelné odlesky vody na zdech
+	tile_mat.set_shader_parameter("bounce_strength", 0.0)
 
 ## Kvádr s dlaždicemi (tint, měřítko dlaždic), volitelně pevný.
 func tbox(a: Vector3, b: Vector3, tint := C_TILE, solid := true, scale := 1.0) -> MeshInstance3D:
@@ -511,7 +513,6 @@ func _build_pool(r: Dictionary) -> void:
 	add_child(lbl)
 	for k in (2 if r.get("main", false) else 1):
 		_ladder(Vector3(pr.position.x + 1.0 + rng.randf() * maxf(pr.size.x - 2.0, 0.1), fy, pr.position.y), pf)
-	_occupy(pr.grow(0.2))
 
 func _ladder(edge: Vector3, bottom: float) -> void:
 	var chrome := _pmat(Color(0.9, 0.91, 0.93), 0.22, 0.8)
@@ -606,19 +607,19 @@ func _furnish(r: Dictionary) -> void:
 			var yaw: float
 			match side:
 				0:
-					p = Vector2(rect.position.x + t, rect.position.y + 1.0)
+					p = Vector2(rect.position.x + t, rect.position.y + 0.6)
 					yaw = 0.0
 				1:
-					p = Vector2(rect.position.x + t, rect.end.y - 1.0)
+					p = Vector2(rect.position.x + t, rect.end.y - 0.6)
 					yaw = PI
 				2:
-					p = Vector2(rect.position.x + 1.0, rect.position.y + t)
+					p = Vector2(rect.position.x + 0.6, rect.position.y + t)
 					yaw = PI * 0.5
 				_:
-					p = Vector2(rect.end.x - 1.0, rect.position.y + t)
+					p = Vector2(rect.end.x - 0.6, rect.position.y + t)
 					yaw = -PI * 0.5
 			var lr := Rect2(p - Vector2(0.9, 0.9), Vector2(1.8, 1.8))
-			if pr.size.x > 0.0 and pr.grow(0.6).intersects(lr): continue
+			if pr.size.x > 0.0 and pr.grow(1.5).intersects(lr): continue
 			if not _free(lr): continue
 			_lounger(Vector3(p.x, fy, p.y), yaw)
 			_occupy(lr.grow(-0.3))
@@ -662,7 +663,7 @@ func _lounger(pos: Vector3, yaw: float) -> void:
 	var root := Node3D.new()
 	add_child(root)
 	root.position = pos
-	root.rotation.y = yaw + PI / 2 + rng.randf_range(-0.12, 0.12)
+	root.rotation.y = yaw + rng.randf_range(-0.1, 0.1)       # podél zdi (kolmo by ucpalo ochoz)
 	var plastic := _pmat(Color(0.95, 0.93, 0.88) if rng.randf() < 0.7 else Color(0.35, 0.55, 0.75), 0.45)
 	_part(root, _bm(Vector3(1.4, 0.05, 0.6)), plastic, Vector3(0.1, 0.32, 0))
 	_part(root, _bm(Vector3(0.6, 0.05, 0.6)), plastic, Vector3(-0.85, 0.55, 0), Vector3(0, 0, -0.6))
@@ -841,8 +842,20 @@ func _build_slide() -> void:
 	var pts: Array[Vector3] = []
 	for p in slide.points: pts.append(p)
 	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.25, 0.55, 0.9)
-	m.roughness = 0.25
+	m.albedo_color = Color(0.16, 0.26, 0.34)      # vybledlý, ušmudlaný plast
+	m.roughness = 0.7
+	m.detail_enabled = true
+	m.detail_blend_mode = BaseMaterial3D.BLEND_MODE_MUL
+	var grime := NoiseTexture2D.new()
+	var fn := FastNoiseLite.new()
+	fn.frequency = 0.02
+	grime.noise = fn
+	grime.color_ramp = Gradient.new()
+	grime.color_ramp.set_color(0, Color(0.35, 0.3, 0.25))
+	grime.color_ramp.set_color(1, Color(1, 1, 1))
+	m.detail_albedo = grime
+	m.uv1_triplanar = true
+	m.uv1_scale = Vector3(0.6, 0.6, 0.6)
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	tube(pts, 0.5, m, 14, 10)
 	var lbl := Label3D.new()
@@ -971,95 +984,137 @@ func set_drain_level(y: float) -> void:
 
 func _build_environment() -> void:
 	_plan_slide()
-	var we := WorldEnvironment.new()
+	# stejné jako statická mapa: skoro tma, ACES, globální osvětlení, hustý vzduch, krvavá voda
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = Color(0.012, 0.018, 0.04)
+	sky_mat.sky_horizon_color = Color(0.04, 0.055, 0.09)
+	sky_mat.ground_bottom_color = Color(0.01, 0.012, 0.02)
+	sky_mat.ground_horizon_color = Color(0.04, 0.055, 0.09)
+	sky_mat.sky_energy_multiplier = 0.03
+	var sky := Sky.new()
+	sky.sky_material = sky_mat
 	_env = Environment.new()
 	_env.background_mode = Environment.BG_COLOR
 	_env.background_color = Color(0, 0, 0)
+	_env.sky = sky
 	_env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	_env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	_env.ambient_light_color = Color(0.3, 0.32, 0.35)
+	_env.ambient_light_energy = 0.012
+	_env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	_env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	_env.tonemap_white = 6.0
 	_env.tonemap_exposure = 1.0
-	_env.tonemap_white = 3.0
+	_env.sdfgi_enabled = true
+	_env.sdfgi_use_occlusion = true
+	_env.sdfgi_bounce_feedback = 0.6
+	_env.sdfgi_cascades = 4
+	_env.sdfgi_min_cell_size = 0.2
+	_env.sdfgi_energy = 0.35
 	_env.ssr_enabled = true
-	_env.ssr_max_steps = 48
+	_env.ssr_max_steps = 64
+	_env.ssr_fade_in = 0.15
+	_env.ssr_fade_out = 1.2
+	_env.ssr_depth_tolerance = 0.06
 	_env.ssao_enabled = true
-	_env.ssao_intensity = 1.6
+	_env.ssao_radius = 1.1
+	_env.ssao_intensity = 2.2
+	_env.ssao_power = 1.6
+	_env.ssao_detail = 0.6
+	_env.ssao_light_affect = 0.15
+	_env.ssil_enabled = true
+	_env.ssil_radius = 5.0
 	_env.glow_enabled = true
-	_env.glow_intensity = 0.5
-	_env.glow_bloom = 0.04
+	_env.glow_intensity = 0.24
+	_env.glow_bloom = 0.0
+	_env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
+	_env.glow_hdr_threshold = 1.8
+	for i in 7: _env.set_glow_level(i, [0.0, 0.5, 1.0, 0.7, 0.35, 0.0, 0.0][i])
 	_env.volumetric_fog_enabled = true
-	_env.volumetric_fog_albedo = Color(0.85, 0.92, 0.95)
-	_env.volumetric_fog_length = 40.0
-	_env.fog_enabled = true
+	_env.volumetric_fog_density = 0.012
+	_env.volumetric_fog_albedo = Color(0.62, 0.58, 0.5)
+	_env.volumetric_fog_anisotropy = 0.25
+	_env.volumetric_fog_length = 42.0
+	_env.volumetric_fog_gi_inject = 0.0
+	_env.volumetric_fog_ambient_inject = 0.0
+	_env.volumetric_fog_temporal_reprojection_enabled = true
 	_env.adjustment_enabled = true
-	_env.adjustment_saturation = 0.95
 	_env.adjustment_contrast = 1.08
-	_apply_power_env(not power_out)
+	_env.adjustment_saturation = 1.08
+	var we := WorldEnvironment.new()
 	we.environment = _env
 	add_child(we)
 
-func _apply_power_env(lit: bool) -> void:
-	if _env:
-		_env.ambient_light_color = Color(0.6, 0.72, 0.75) if lit else Color(0.2, 0.25, 0.3)
-		_env.ambient_light_energy = 0.12 if lit else 0.02
-		_env.ssil_enabled = lit
-		_env.volumetric_fog_density = 0.004 if lit else 0.02
-		_env.fog_light_color = Color(0.55, 0.65, 0.68) if lit else Color(0.02, 0.025, 0.03)
-		_env.fog_density = 0.004 if lit else 0.02
-	if water_mat: water_mat.set_shader_parameter("fallback_refl", Color(0.55, 0.62, 0.66) if lit else Color(0.03, 0.04, 0.05))
+## Voda zkalená krví (stejně jako statická mapa): rychle pohlcuje světlo, dno se ztrácí v načervenalé černi.
+func _apply_power_env(_lit: bool) -> void:
+	if water_mat:
+		water_mat.set_shader_parameter("absorb", Vector3(0.75, 1.45, 1.5))
+		water_mat.set_shader_parameter("scatter_color", Color(0.08, 0.012, 0.01))
+		water_mat.set_shader_parameter("scatter_energy", 0.08)
+		water_mat.set_shader_parameter("fallback_refl", Color(0.03, 0.04, 0.05))
 
+## Světla jako na statické mapě: většina zářivek je mrtvá, jen v asi třetině místností skomírá
+## oranžová lampa (ostrůvek světla ve tmě); zbytek ukáže baterka. Při výpadku proudu nesvítí nic.
 func _build_room_lights() -> void:
 	for i in GRID_N:
 		for j in GRID_N:
 			var r: Dictionary = rooms[i][j]
 			var rect: Rect2 = r.rect
 			var h: float = r.h
-			var mode: int = r.light               # 0 svítí, 1 bliká, 2 nesvítí
-			var cold := Color(0.9, 0.96, 1.0) if rng.randf() < 0.7 else Color(0.85, 1.0, 0.9)
-			var pm := StandardMaterial3D.new()
-			pm.albedo_color = Color(0.9, 0.9, 0.9)
-			pm.emission_enabled = true
-			pm.emission = cold
-			pm.emission_energy_multiplier = 0.0 if (mode == 2 or power_out) else 3.0
+			# mrtvé zářivky ve stropě (jen jako tvar)
+			var dead := _pmat(Color(0.16, 0.16, 0.15), 0.6)
 			var nx := 2 if rect.size.x > 10.0 else 1
 			for a in nx:
 				for b in 2:
 					var c := Vector3(lerpf(rect.position.x, rect.end.x, (a + 1.0) / (nx + 1.0)), h - 0.02, lerpf(rect.position.y, rect.end.y, (b + 1.0) / 3.0))
-					var mi := _part(self, _bm(Vector3(0.6, 0.04, 2.2)), pm, c)
-					mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			if power_out and rng.randf() < 0.45:
+					_part(self, _bm(Vector3(0.6, 0.04, 2.2)), dead, c).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			if power_out and rng.randf() < 0.3:
+				# nouzové světlo: slabé zelené nad průchodem
 				var el := OmniLight3D.new()
 				el.light_color = Color(0.2, 1.0, 0.4)
-				el.light_energy = 0.7
-				el.omni_range = 5.0
-				el.light_volumetric_fog_energy = 1.5
+				el.light_energy = 0.35
+				el.omni_range = 4.0
+				el.light_volumetric_fog_energy = 1.0
 				el.position = Vector3(rect.position.x + 0.4, float(r.floor) + 2.6, rect.get_center().y)
 				add_child(el)
 				_emergency.append(el)
-				_emergency.append(Director.box(self, Vector3(0.05, 0.16, 0.36), el.position + Vector3(-0.15, 0, 0), Color(0.2, 1.0, 0.4), 4.0))
-			if mode == 2: continue
+				_emergency.append(Director.box(self, Vector3(0.05, 0.16, 0.36), el.position + Vector3(-0.15, 0, 0), Color(0.2, 1.0, 0.4), 2.0))
+			var roll := rng.randf()
+			if roll > 0.36 and not r.get("main", false): continue
+			var pos := Vector3(rng.randf_range(rect.position.x + 2.5, rect.end.x - 2.5), minf(h, float(r.floor) + 3.4) - 0.04, rng.randf_range(rect.position.y + 2.5, rect.end.y - 2.5))
+			var e := rng.randf_range(0.3, 0.8)
+			var m := StandardMaterial3D.new()
+			m.albedo_color = Color(0.9, 0.9, 0.9)
+			m.emission_enabled = true
+			m.emission = Color(1.0, 0.66, 0.3)
+			m.emission_energy_multiplier = 0.0 if power_out else 1.1
+			if pos.y < h - 0.3:
+				# lampa visí na řetízku pod vysokým stropem
+				_part(self, _cy(0.008, h - pos.y), _pmat(Color(0.2, 0.2, 0.2), 0.5, 0.6), Vector3(pos.x, (h + pos.y) * 0.5, pos.z))
+			_part(self, _bm(Vector3(0.4, 0.06, 0.9)), m, pos).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			var l := OmniLight3D.new()
-			l.light_color = cold
-			var e := 1.6 if h - float(r.floor) < 5.0 else 2.4
+			l.position = pos + Vector3(0, -0.3, 0)
+			l.light_color = Color(1.0, 0.68, 0.34)
 			l.light_energy = e
-			l.omni_range = ROOM * 0.95
-			l.omni_attenuation = 1.1
-			l.position = Vector3(rect.get_center().x, h - 0.4, rect.get_center().y)
-			l.shadow_enabled = rng.randf() < 0.35
-			l.light_volumetric_fog_energy = 0.6
-			l.light_specular = 0.6
+			l.omni_range = rng.randf_range(5.0, 9.0)
+			l.omni_attenuation = 1.2
+			l.shadow_enabled = true
+			l.shadow_blur = 2.0
+			l.light_size = 0.12
+			l.light_volumetric_fog_energy = 0.0
+			l.light_specular = 0.35
+			l.distance_fade_enabled = true
+			l.distance_fade_begin = 22.0
+			l.distance_fade_shadow = 12.0
+			l.distance_fade_length = 6.0
 			l.visible = not power_out
 			add_child(l)
-			_lights.append({"light": l, "energy": e, "mode": mode, "mat": pm, "ph": rng.randf() * 10.0, "on": not power_out})
+			_lights.append({"light": l, "energy": e, "mode": 1 if rng.randf() < 0.55 else 0, "mat": m, "ph": rng.randf() * 10.0, "on": not power_out})
 
 ## Mise Obnov proud: světla naskakují postupně od rozvodny (zablikají a chytnou).
 func restore_power(from: Vector3) -> void:
 	if not power_out: return
 	power_out = false
 	for e in _emergency: (e as Node3D).visible = false
-	if _hum:
-		_hum.stream = _loop(load("res://audio/buzz.wav"))
-		_hum.volume_db = -26.0
-		_hum.play()
 	var env_tw := create_tween()
 	env_tw.tween_interval(1.0)
 	env_tw.tween_callback(func(): _apply_power_env(true))
@@ -1072,7 +1127,7 @@ func restore_power(from: Vector3) -> void:
 			tw.tween_callback(func():
 				l.visible = true
 				l.light_energy = L.energy
-				pm.emission_energy_multiplier = 3.0)
+				pm.emission_energy_multiplier = 1.1)
 			tw.tween_interval(0.06 + randf() * 0.08)
 			tw.tween_callback(func():
 				l.light_energy = 0.0
@@ -1081,7 +1136,7 @@ func restore_power(from: Vector3) -> void:
 		tw.tween_callback(func():
 			L.on = true
 			l.light_energy = L.energy
-			pm.emission_energy_multiplier = 3.0
+			pm.emission_energy_multiplier = 1.1
 			var a := AudioStreamPlayer3D.new()
 			a.stream = load("res://audio/lamp_click.wav")
 			a.unit_size = 6.0
@@ -1089,6 +1144,21 @@ func restore_power(from: Vector3) -> void:
 			a.global_position = l.global_position
 			a.play()
 			a.finished.connect(a.queue_free))
+
+## Krev a špína ze statické mapy (stejné skripty): cákance, otisky dlaní, šmouhy, kaluže krve,
+## vylomené kachle, plíseň, střepy, papíry, rezavé trubky a smaltované cedule.
+func _dress() -> void:
+	if OS.get_environment("POOL_CLEAN") == "1": return
+	var rects: Array = []
+	for col in rooms:
+		for r in col:
+			if r.level == 0: rects.append((r.rect as Rect2).grow(-0.4))
+	var blood: Node3D = load("res://scripts/blood_dressing.gd").new()
+	add_child(blood)
+	blood.scatter(rects, seed_used)
+	var clutter: Node3D = load("res://scripts/clutter_dressing.gd").new()
+	add_child(clutter)
+	clutter.dress(rects, _body, WATER_Y, seed_used + 5)
 
 ## Služební východ: vysílačka u dveří ve výchozí místnosti. Po odvysílání se dveře „otevřou“ (zelené světlo).
 func _build_spawn_room() -> void:
@@ -1186,8 +1256,8 @@ func _build_sound() -> void:
 	sfx.set_zone("hall")
 	sfx.music_volume = 0.22
 	_hum = AudioStreamPlayer.new()
-	_hum.stream = _loop(load("res://audio/buzz.wav" if not power_out else "res://audio/amb_drone.wav"))
-	_hum.volume_db = -26.0 if not power_out else -20.0
+	_hum.stream = _loop(load("res://audio/amb_drone.wav"))
+	_hum.volume_db = -18.0
 	_hum.autoplay = true
 	add_child(_hum)
 	for i in range(1, 7): _steps_water.append(load("res://audio/step_water_%d.wav" % i))
@@ -1308,6 +1378,20 @@ func _nav_test() -> void:
 			var path := NavigationServer3D.map_get_path(map, Vector3(spawn.x, _spawn_y(), spawn.z), target, true)
 			if path.is_empty() or path[-1].distance_to(target) > 1.5: bad.append("%d,%d(l%d,%s) %.1f" % [r.i, r.j, r.level, r.kind, 999.0 if path.is_empty() else path[-1].distance_to(target)])
 	print("NAV: nedosažitelné místnosti: ", bad.size(), " ", bad)
+	# průchody: dojde se ze startu ke každému?
+	var bad_doors := []
+	for k in links:
+		var l: Dictionary = links[k]
+		var ab: PackedStringArray = (k as String).split("|")
+		var a := Vector2i(int(ab[0].get_slice(",", 0)), int(ab[0].get_slice(",", 1)))
+		var b := Vector2i(int(ab[1].get_slice(",", 0)), int(ab[1].get_slice(",", 1)))
+		var base := -_half + maxi(a.x, b.x) * ROOM if a.x != b.x else -_half + maxi(a.y, b.y) * ROOM
+		var dp := Vector3(base, 0.0, l.c) if a.x != b.x else Vector3(l.c, 0.0, base)
+		dp.y = UP_Y if l.get("stairs", false) or (rooms[a.x][a.y].level == 1 and rooms[b.x][b.y].level == 1) else (float(rooms[a.x][a.y].floor) + float(rooms[b.x][b.y].floor)) * 0.5
+		var path := NavigationServer3D.map_get_path(map, Vector3(spawn.x, _spawn_y(), spawn.z), dp, true)
+		var dd := 999.0 if path.is_empty() else path[-1].distance_to(dp)
+		if dd > 1.0: bad_doors.append("%s %.1f%s" % [k, dd, " OPEN" if l.open else ""])
+	print("NAV: nedosažitelné průchody: ", bad_doors)
 	for b in bad:
 		var ij: PackedStringArray = (b as String).get_slice("(", 0).split(",")
 		var me := Vector2i(int(ij[0]), int(ij[1]))
@@ -1317,7 +1401,17 @@ func _nav_test() -> void:
 			var n: Vector2i = me + d
 			if links.has(_key(me, n)):
 				var l: Dictionary = links[_key(me, n)]
-				info += " ->%s(lv%d f%.2f %s c%.1f w%.1f%s)" % [str(n), rooms[n.x][n.y].level, rooms[n.x][n.y].floor, rooms[n.x][n.y].kind, l.c, l.door, " OPEN" if l.open else ""]
+				var base := -_half + maxi(me.x, n.x) * ROOM if me.x != n.x else -_half + maxi(me.y, n.y) * ROOM
+				var dp := Vector3(base, 0.0, l.c) if me.x != n.x else Vector3(l.c, 0.0, base)
+				dp.y = (float(r.floor) + float(rooms[n.x][n.y].floor)) * 0.5
+				var cp := NavigationServer3D.map_get_closest_point(map, dp)
+				var q := PhysicsShapeQueryParameters3D.new()
+				var sph := SphereShape3D.new()
+				sph.radius = 0.35
+				q.shape = sph
+				q.transform = Transform3D(Basis(), dp + Vector3(0, 0.6, 0))
+				var hits := get_world_3d().direct_space_state.intersect_shape(q, 8)
+				info += " ->%s(lv%d f%.2f %s c%.1f w%.1f%s nav%.2f kolize%d)" % [str(n), rooms[n.x][n.y].level, rooms[n.x][n.y].floor, rooms[n.x][n.y].kind, l.c, l.door, " OPEN" if l.open else "", cp.distance_to(dp), hits.size()]
 		print(info)
 
 func _process(dt: float) -> void:
@@ -1331,7 +1425,7 @@ func _process(dt: float) -> void:
 		if L.mode != 1 or not L.on: continue
 		L.ph += dt
 		var ph: float = L.ph
-		var on := fmod(ph, 4.3) > 0.5 or fmod(ph * 13.0, 1.0) > 0.6
-		if fmod(ph, 11.0) < 1.4: on = fmod(ph * 21.0, 1.0) > 0.5
+		var on := fmod(ph, 6.7) > 0.35 or fmod(ph * 17.0, 1.0) > 0.55
+		if fmod(ph, 13.0) < 0.9: on = fmod(ph * 23.0, 1.0) > 0.45
 		(L.light as OmniLight3D).light_energy = float(L.energy) if on else 0.0
-		(L.mat as StandardMaterial3D).emission_energy_multiplier = 3.0 if on else 0.15
+		(L.mat as StandardMaterial3D).emission_energy_multiplier = 1.1 if on else 0.08

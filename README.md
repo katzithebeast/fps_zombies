@@ -305,6 +305,9 @@ Typy: bazén (hloubka 1,4–2,8 m, žebřík, čára na dně, hloubka napsaná n
 se skříňkami, prázdná místnost. Většina místností stojí ve vodě po kotníky, některé jsou suché. Zářivky svítí / blikají / nesvítí;
 asi v pětině výjezdů je **výpadek proudu** (jen nouzová zelená světla, baterka). Odchází se služebním východem
 (vysílačka u dveří, 45 s obrana, pak dveře zezelenají). Mise: posádka, vyčištění, náklad (bedny v bazénech), sondy.
+**Vzhled jako statická mapa:** skoro tma (ACES, SDFGI, hustý vzduch), jen v asi třetině místností skomírá oranžová lampa,
+zbytek ukáže baterka (svítí od začátku). Voda zkalená krví, bez světelných odlesků na zdech, zašedlé kachle.
+Krev a špína ze stejných skriptů jako statická mapa (`blood_dressing.gd`, `clutter_dressing.gd`); `POOL_CLEAN=1` je vypne.
 **Patra:** 3–5 místností o patro výš (2,6 m), schodiště se zábradlím v sousední místnosti (kolize jako rampa, zvládnou ho i zombie).
 **Tobogán:** z horního patra dírou ve zdi dolů do bazénu v sousední místnosti; u startu „Sjet tobogánem“ (E).
 **Vybavení:** lehátka u zdí, plavčíkovská sedačka (jen kde je ochoz dost široký), dělicí lana na bazénech, záchranné kruhy.

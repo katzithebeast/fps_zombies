@@ -2165,7 +2165,7 @@ func _run_shots() -> void:
 			_sky_mat.set_shader_parameter("flash", 0.8 if lit else 0.0)
 			_env.ambient_light_energy = 0.5 if lit else (4.0 if OS.get_environment("SWAMP_BRIGHT") == "1" else 0.1)
 		else:
-			flashlight.visible = bool(get("power_out"))      # poolrooms: baterka jen při výpadku proudu
+			flashlight.visible = true      # poolrooms: baterka svítí pořád (tma jako na statické mapě)
 		_thunder_t = 9999.0
 		for f in 40: await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png(out + "/sw_%d.png" % i)
