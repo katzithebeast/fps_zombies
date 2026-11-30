@@ -20,9 +20,12 @@ const MISSIONS := {
 	"cargo": "res://scripts/missions/m_cargo.gd",
 	"probes": "res://scripts/missions/m_probes.gd",
 	"alpha": "res://scripts/missions/m_alpha.gd",
+	"drain": "res://scripts/missions/m_drain.gd",       # jen poolrooms (velký bazén)
+	"power": "res://scripts/missions/m_power.gd",       # jen poolrooms (výpadek proudu)
 }
+const DEFAULT_POOL := ["crew", "clear", "cargo", "probes", "alpha"]
 const HELI_WAIT := 45.0
-const MISSION_NAMES := {"crew": "Najdi předchozí četu", "clear": "Vyčisti oblast", "cargo": "Vyzvedni náklad", "probes": "Měřicí sondy", "alpha": "Hon na alfu"}
+const MISSION_NAMES := {"crew": "Najdi předchozí četu", "clear": "Vyčisti oblast", "cargo": "Vyzvedni náklad", "probes": "Měřicí sondy", "alpha": "Hon na alfu", "drain": "Vypusť bazén", "power": "Obnov proud"}
 # testovací panel (F3): přežijí znovunačtení scény
 static var next_mission := ""
 static var fence_full := true          # plot kolem celé mapy (F3 přepínač, platí od další generace)
@@ -97,8 +100,9 @@ func setup(m: Node3D) -> void:
 	var forced := OS.get_environment("HLADINA_MISSION")
 	if next_mission != "": forced = next_mission
 	next_mission = ""
-	var pool: Array = m.mission_pool() if m.has_method("mission_pool") else MISSIONS.keys()
-	mission_id = forced if MISSIONS.has(forced) else pool[m.rng.randi() % pool.size()]
+	var pool: Array = m.mission_pool() if m.has_method("mission_pool") else DEFAULT_POOL
+	if m.get("forced_mission"): forced = m.forced_mission      # mapa si misi vybrala předem (poolrooms)
+	mission_id = forced if forced in pool else pool[m.rng.randi() % pool.size()]
 	mission = load(MISSIONS[mission_id]).new()
 	mission.director = self
 	mission.main = m
@@ -770,7 +774,7 @@ func _run_autotest(dt: float) -> void:
 						pr.k = minf(pr.k + 0.3, 0.99)      # zrychlené měření
 						return
 			for a in _acts:
-				if a.on and a != _radio_act:
+				if a.on and a != _radio_act and a.text != "Sjet tobogánem":
 					_goto(a.pos)
 					_test_e = true
 					_at_t = 3.6
@@ -852,7 +856,7 @@ func _build_debug() -> void:
 	_head(box, "TEST  (F3 / Esc zavřít)   mapa %d, mise %s, stav %s" % [main.seed_used if main.get("seed_used") != null else 0, mission_id, state])
 	# mise
 	_head(box, "Přepnout misi – stejná mapa")
-	for id in MISSIONS:
+	for id in (main.mission_pool() if main.has_method("mission_pool") else DEFAULT_POOL):
 		_btn(box, ("▶ " if id == mission_id else "   ") + MISSION_NAMES.get(id, id), _restart_with.bind(id, true))
 	_btn(box, "   Nová mapa (stejná mise)", _restart_with.bind(mission_id, false))
 	_btn(box, "   Nová mapa, náhodná mise", _restart_with.bind("", false))
@@ -860,7 +864,7 @@ func _build_debug() -> void:
 	_head(box, "Teleport")
 	_btn(box, "Tábor (výsadek, vysílačka)", func(): _tp(main.radio_pos))
 	if boat_mode: _btn(box, "Člun", func(): _tp(main.boat_act))
-	if main.get("goal") != null: _btn(box, "Bunkr", func(): _tp(main.goal))
+	if main.get("goal") != null: _btn(box, "Nejvzdálenější místnost" if main.get("indoor") else "Bunkr", func(): _tp(main.goal))
 	if mission.get("wreck_pos") != null: _btn(box, "Vrak vrtulníku", func(): _tp(mission.wreck_pos))
 	var i := 0
 	for a in _acts:
@@ -874,6 +878,10 @@ func _build_debug() -> void:
 			waves.alpha.enabled = true
 			if waves.alpha.state == "hidden": waves.alpha._t = 0.0)
 		if waves.alpha.state == "stalk": _btn(box, "Bažinák: teleport k němu", func(): _tp(waves.alpha.global_position))
+	# tlačítka, která přidává sama mapa (poolrooms: schody, tobogán, vypouštění, proud)
+	if main.has_method("debug_buttons"):
+		_head(box, main.map_name + " – mapa")
+		main.debug_buttons(self, box)
 	# novinky: ragdoll a animace sebrání
 	_head(box, "Novinky – ragdoll a sebrání")
 	_btn(box, "Tělo: shodit přede mě", _test_corpse_ahead)
@@ -890,7 +898,7 @@ func _build_debug() -> void:
 	if boat_mode: _btn(box, "Člun: přehrát příjezd", func():
 		toggle_debug()
 		start_arrival())
-	_btn(box, "Plot kolem celé mapy: %s  (nová generace)" % ("ANO" if fence_full else "ne – jen úseky"), func():
+	if not main.get("indoor"): _btn(box, "Plot kolem celé mapy: %s  (nová generace)" % ("ANO" if fence_full else "ne – jen úseky"), func():
 		fence_full = not fence_full
 		_restart_with(mission_id, true))
 	_btn(box, "Rádiová hláška (titulky)", func(): radio("Centrála: Testovací hlášení, slyšíte nás? Příjem.", 4.0))
@@ -945,7 +953,7 @@ func _run_debug_test() -> void:
 		var el := []
 		for b in _dbg.find_children("*", "Button", true, false):
 			var tx: String = (b as Button).text
-			if "mapa" in tx.to_lower() or "menu" in tx.to_lower() or "příjezd" in tx or "Plot" in tx or tx.begins_with("   ") or tx.begins_with("▶"): continue
+			if "mapa" in tx.to_lower() or "menu" in tx.to_lower() or "příjezd" in tx or "Plot" in tx or "tobogánem" in tx or tx.begins_with("   ") or tx.begins_with("▶"): continue
 			el.append(b)
 		if idx >= el.size(): break
 		var bt: Button = el[idx]

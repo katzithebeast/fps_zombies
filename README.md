@@ -305,6 +305,14 @@ Typy: bazén (hloubka 1,4–2,8 m, žebřík, čára na dně, hloubka napsaná n
 se skříňkami, prázdná místnost. Většina místností stojí ve vodě po kotníky, některé jsou suché. Zářivky svítí / blikají / nesvítí;
 asi v pětině výjezdů je **výpadek proudu** (jen nouzová zelená světla, baterka). Odchází se služebním východem
 (vysílačka u dveří, 45 s obrana, pak dveře zezelenají). Mise: posádka, vyčištění, náklad (bedny v bazénech), sondy.
+**Patra:** 3–5 místností o patro výš (2,6 m), schodiště se zábradlím v sousední místnosti (kolize jako rampa, zvládnou ho i zombie).
+**Tobogán:** z horního patra dírou ve zdi dolů do bazénu v sousední místnosti; u startu „Sjet tobogánem“ (E).
+**Vybavení:** lehátka u zdí, plavčíkovská sedačka (jen kde je ochoz dost široký), dělicí lana na bazénech, záchranné kruhy.
+**Mise jen pro poolrooms:** *Vypusť bazén* (3 ventily → velký bazén se 22 s vypouští → schránka na dně) a *Obnov proud*
+(vždy s výpadkem proudu: 2 pojistky → rozvodna → světla naskakují postupně od rozvodny po celé budově).
+F3 má sekci „Poolrooms – mapa“: teleporty (schody, patro, tobogán, velký bazén), sjet tobogánem, vypustit/napustit, obnovit proud.
+Další testy: `POOL_NAV_TEST=1` (dojde se navigací do každé místnosti?), `POOL_SLIDE_TEST=1`, `POOL_DRAINED=1`,
+záběry `SWAMP_SHOTS="stairs;slide;mainpool;upper"`.
 Testy: `POOL_DARK=1` vynutí výpadek proudu; `SWAMP_SEED`, `HLADINA_MISSION` a ostatní jako v bažině. Ruční mapa bazénů zůstává beze změny
 (plán: finále a bossfight).
 

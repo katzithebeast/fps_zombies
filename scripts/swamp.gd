@@ -2084,7 +2084,13 @@ func _run_shots() -> void:
 		var pos: Vector3
 		var yaw: float
 		var pitch := -0.05
-		if s == "spawn":
+		var spec = call("shot_spec", s) if has_method("shot_spec") else null
+		if spec != null:
+			# záběr si určí odvozená mapa (poolrooms: schody, tobogán, velký bazén…)
+			pos = spec[0]
+			yaw = spec[1]
+			pitch = spec[2]
+		elif s == "spawn":
 			pos = Vector3(spawn.x, _spawn_y() + 1.65, spawn.z)
 			yaw = atan2(-(goal.x - spawn.x), -(goal.z - spawn.z))
 		elif s == "goal":
