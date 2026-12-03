@@ -90,6 +90,10 @@ const Director := preload("res://scripts/missions/mission_director.gd")
 
 func _ready() -> void:
 	add_to_group("swamp_main")
+	if OS.get_environment("HLADINA_RUN") == "1":      # test: výjezd v rámci runu se startovní výstrojí
+		var Run := preload("res://scripts/run_state.gd")
+		Run.new_run()
+		Run.depart()
 	_load_settings()
 	var env_seed := OS.get_environment("SWAMP_SEED")
 	seed_used = int(env_seed) if env_seed != "" else int(Time.get_unix_time_from_system()) % 1000000
@@ -1773,9 +1777,26 @@ func _build_player() -> void:
 	cam.far = 400.0
 	player.collision_mask = 1 | 128      # zombie jsou pevná překážka
 	# zbraně na test: všechny, nekonečná zásoba (přepínání 1–4 nebo kolečkem)
-	for g in ["izh54", "deagle", "mp40", "ak"]:
-		player.weapon.give(g, g == "ak")
-	player.weapon.refill()
+	var Run := preload("res://scripts/run_state.gd")
+	if Run.active:
+		# výjezd v rámci runu: jen výstroj ze základny, náboje dojdou
+		player.weapon.refill()
+		var first := true
+		for g in Run.carried:
+			player.weapon.give(g, first)
+			first = false
+		player.weapon.infinite_reserve = false
+		player.weapon._store()
+		for g in Run.carried:
+			var n: int = int(Run.carried[g])
+			var mag: int = mini(int(player.weapon.stats_of(g).mag), n)
+			player.weapon.clips[g] = [mag, n - mag]
+		player.weapon._load_current()
+		if OS.get_environment("HLADINA_RUN") == "1": print("RUN start: ", Run.carried, " clips ", player.weapon.clips.get("izh54"), " ammo ", player.weapon.ammo, "/", player.weapon.reserve, " current ", player.weapon.current)
+	else:
+		for g in ["izh54", "deagle", "mp40", "ak"]:
+			player.weapon.give(g, g == "ak")
+		player.weapon.refill()
 	player.footstep.connect(_on_footstep)
 	player.splashed.connect(_on_splash)
 	_make_flashlight(cam)
@@ -1826,6 +1847,7 @@ func _input(event: InputEvent) -> void:
 		match event.physical_keycode:
 			KEY_ESCAPE:
 				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+				preload("res://scripts/run_state.gd").active = false      # útěk z výjezdu = výstroj je pryč
 				get_tree().change_scene_to_file("res://main.tscn")
 			KEY_H:
 				if visor and visor.enabled: visor.wipe()

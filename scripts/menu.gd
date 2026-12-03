@@ -94,7 +94,7 @@ func _ready() -> void:
 			play_pressed.emit())
 	_button(_main_box, "Settings", func(): _show_settings(true))
 	_button(_main_box, "Customize", func(): _show_customize(true))
-	_button(_main_box, "My room", func(): room_pressed.emit())
+	_button(_main_box, "Campaign – FÚLZZ base", func(): room_pressed.emit())
 	_button(_main_box, "The swamp (prototype)", func(): swamp_pressed.emit())
 	_button(_main_box, "Poolrooms – random (experiment)", func(): poolrooms_pressed.emit())
 	_button(_main_box, "Multiplayer", func(): _show_multiplayer(true))

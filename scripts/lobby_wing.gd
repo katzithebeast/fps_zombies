@@ -110,6 +110,7 @@ func window(origin: Vector3, yaw: float, w: float, y0: float, y1: float, frosted
 		q.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		f.add_child(q)
 	L.box(Vector3(w+0.12,0.05,0.13),Vector3(0,y0-0.015,0.005),L.mat("terrazzo",0.8,Color(1.15,1.15,1.15)),true,f)
+	rain(f,Vector3(0,(y0+y1)*0.5,-1.3),Vector3(w+1.6,4.0,1.6))
 	if bars:
 		var bm=L.mat("rusty_metal",0.4,Color(0.75,0.72,0.7))
 		var n:=int(round(w/0.22))+1
@@ -124,6 +125,11 @@ func window(origin: Vector3, yaw: float, w: float, y0: float, y1: float, frosted
 
 ## Zářivka pod stropem (scripts/lobby/lamp_fixture.gd). mode: ok, flicker, rare, dead.
 func lamp(p: Vector3, energy:=1.1, shadow:=false, mode:="ok", along_z:=false, hum:=false) -> void:
+	# opuštěná budova: většina zářivek odešla nebo umírá (pevně podle polohy, ať je to při každém bake stejné)
+	if mode=="ok":
+		var h:=absi(int(p.x*7.3+p.z*13.1))%5
+		mode=["dead","flicker","rare","dead","ok"][h]
+	energy*=0.6
 	var n:=Node3D.new()
 	n.name="Zarivka"
 	n.set_script(load("res://scripts/lobby/lamp_fixture.gd"))
@@ -138,7 +144,7 @@ func lamp(p: Vector3, energy:=1.1, shadow:=false, mode:="ok", along_z:=false, hu
 # ------------------------------------------------------------------ dveře
 
 ## Dvoukřídlé plechové dveře (scripts/lobby/door_double.gd). facing = otočení (180 = líc na sever).
-func double_door(cx: float, zc: float, facing: float, state: String, label: String, swing:=1.0) -> Node3D:
+func double_door(cx: float, zc: float, facing: float, state: String, label: String, swing:=1.0, sign:="", sign_side:=1.0) -> Node3D:
 	var n:=Node3D.new()
 	n.name="Dvere"
 	n.set_script(load("res://scripts/lobby/door_double.gd"))
@@ -146,6 +152,8 @@ func double_door(cx: float, zc: float, facing: float, state: String, label: Stri
 	n.rotation.y=deg_to_rad(facing)
 	n.label=label
 	n.swing=swing
+	n.sign=sign
+	n.sign_side=sign_side
 	L.add_child(n)
 	n.state=state
 	doors.append(n)
@@ -300,13 +308,13 @@ func _corridor() -> void:
 	lamp(Vector3(9.6,H,cz),1.0,false,"dead")
 	lamp(Vector3(12.8,H,cz),1.0,false,"ok")
 	# dveře do pokojů a cedulky s čísly
-	L._paper("plate_room_7.jpg",0.16,Vector3(-0.3,1.65,CZ0+0.006),Vector3(0,0,1))
-	L._paper("plate_room_8.jpg",0.16,Vector3(5.2,1.65,CZ0+0.006),Vector3(0,0,1))
-	L._paper("plate_room_9.jpg",0.16,Vector3(10.7,1.65,CZ0+0.006),Vector3(0,0,1))
-	L._paper("plate_room_10.jpg",0.16,Vector3(0.3,1.65,CZ1-0.006),Vector3(0,0,-1))
-	L._paper("sign_quarantine.jpg",0.42,Vector3(-1.78,1.55,CZ0+0.12),Vector3(0,0,1))
-	L._paper("sign_wc.jpg",0.4,Vector3(3.8,2.4,CZ1-0.006),Vector3(0,0,-1))
-	L._paper("sign_nurse.jpg",0.45,Vector3(12.75,2.35,CZ1-0.006),Vector3(0,0,-1))
+	# čísla pokojů nad dveřmi (na nadpraží – otevřené křídlo je nezakryje)
+	L._paper("plate_room_7.jpg",0.2,Vector3(-1.4,2.48,CZ0+0.006),Vector3(0,0,1))
+	L._paper("plate_room_8.jpg",0.2,Vector3(4.1,2.48,CZ0+0.006),Vector3(0,0,1))
+	L._paper("plate_room_9.jpg",0.2,Vector3(9.6,2.48,CZ0+0.006),Vector3(0,0,1))
+	L._paper("plate_room_10.jpg",0.2,Vector3(1.4,2.48,CZ1-0.006),Vector3(0,0,-1))
+	L._paper("sign_wc.jpg",0.36,Vector3(3.79,2.42,CZ1-0.006),Vector3(0,0,-1))
+	L._paper("sign_nurse.jpg",0.4,Vector3(12.74,2.42,CZ1-0.006),Vector3(0,0,-1))
 	L._paper("sign_nosmoke.jpg",0.3,Vector3(6.6,1.75,CZ0+0.006),Vector3(0,0,1),0.03)
 	# lavičky naproti sobě, hasicí přístroj, hydrant, nástěnka, hodiny, květina
 	bench(Vector3(6.5,0,CZ0+0.24),PI,1.4)
@@ -640,10 +648,55 @@ func _backdrops() -> void:
 	var vm:=StandardMaterial3D.new()
 	vm.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 	vm.albedo_texture=load(L.M+"gen/window_view.jpg")
-	vm.albedo_color=Color(1.15,1.1,1.05)
+	vm.albedo_color=Color(0.05,0.055,0.07)       # noc: z krajiny zbydou jen siluety, blesk je rozsvítí
 	vm.texture_repeat=true
 	for b in [[Vector3(10.0,3.9,-18.0),Vector3(0,0,1),Vector2(60.0,12.0),2.5],[Vector3(10.0,3.9,26.0),Vector3(0,0,-1),Vector2(60.0,12.0),2.5],[Vector3(42.0,3.9,3.0),Vector3(-1,0,0),Vector2(40.0,12.0),1.7]]:
 		var m:=vm.duplicate() as StandardMaterial3D
 		m.uv1_scale=Vector3(float(b[3]),1,1)
 		var q:MeshInstance3D=L._quad(b[2],b[0],b[1],m)
+		q.name="Obloha"
 		q.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+	_grime()
+
+## Špína: mapy vlhkosti a mouru po chodbě, mokré skvrny od zatékání.
+func _grime() -> void:
+	var r:=RandomNumberGenerator.new()
+	r.seed=1993
+	for x in [-3.0,-0.5,2.6,5.0,7.8,10.4,12.8]:
+		L._decal_file("gen/grunge_wall.png",Vector3(x+r.randf_range(-0.6,0.6),1.6,CZ0),Vector3(0,0,1),Vector2(3.0,2.4),r.randf()*6.0,0.85)
+		L._decal_file("gen/grunge_wall.png",Vector3(x+r.randf_range(-0.6,0.6),1.4,CZ1),Vector3(0,0,-1),Vector2(3.0,2.6),r.randf()*6.0,0.85)
+	for x in [-1.8,3.2,8.6,12.0]:
+		L._decal("decal_water_2_damp_tide_mark",Vector3(x,H,3.25+r.randf_range(-0.5,0.5)),Vector3(0,-1,0),Vector2(2.2,2.2),r.randf()*6.0,0.9)
+		L._decal("decal_grime_3_dusty_abrasion",Vector3(x+1.0,0.002,3.25),Vector3(0,1,0),Vector2(3.0,2.0),r.randf()*6.0,0.7)
+
+## Déšť za oknem: krátké světlé čárky padající šikmo (GPU částice), jen venku před sklem.
+static func rain(parent: Node3D, center: Vector3, size: Vector3) -> void:
+	var p:=GPUParticles3D.new()
+	p.name="Dest"
+	p.amount=int(clampf(size.x*size.z*90.0,120.0,600.0))
+	p.lifetime=0.55
+	p.preprocess=1.0
+	p.position=center+Vector3(0,size.y*0.5,0)
+	p.visibility_aabb=AABB(Vector3(-size.x,-size.y*1.6,-size.z),Vector3(size.x*2.0,size.y*2.0,size.z*2.0))
+	var pm:=ParticleProcessMaterial.new()
+	pm.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	pm.emission_box_extents=Vector3(size.x*0.5,0.1,size.z*0.5)
+	pm.direction=Vector3(0.12,-1,0.05)
+	pm.spread=2.0
+	pm.initial_velocity_min=11.0
+	pm.initial_velocity_max=14.0
+	pm.gravity=Vector3(0,-9.8,0)
+	p.process_material=pm
+	var q:=QuadMesh.new()
+	q.size=Vector2(0.008,0.42)
+	var m:=StandardMaterial3D.new()
+	m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color=Color(0.55,0.6,0.66,0.32)
+	m.billboard_mode=BaseMaterial3D.BILLBOARD_FIXED_Y
+	m.billboard_keep_scale=true
+	q.material=m
+	p.draw_pass_1=q
+	p.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(p)

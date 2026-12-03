@@ -30,6 +30,8 @@ const MISSION_NAMES := {"crew": "Najdi předchozí četu", "clear": "Vyčisti ob
 static var next_mission := ""
 static var fence_full := true          # plot kolem celé mapy (F3 přepínač, platí od další generace)
 static var next_seed := -1
+var loot: Node = null          # kořist v runu (scripts/missions/run_loot.gd)
+var _run_report := {}
 const BOARD_R := 7.0
 const BOAT_WAIT := 30.0          # motor se zahřívá, tým brání člun
 const ARRIVE_T := 7.0
@@ -108,6 +110,10 @@ func setup(m: Node3D) -> void:
 	mission.main = m
 	add_child(mission)
 	mission.place()
+	if preload("res://scripts/run_state.gd").active:
+		loot = preload("res://scripts/missions/run_loot.gd").new()
+		add_child(loot)
+		loot.setup(self, m)
 	waves.mode = mission.waves_mode
 	waves.ambient_cap = mission.ambient_cap
 	waves.max_rounds = mission.max_rounds
@@ -392,7 +398,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo): return
 	match event.physical_keycode:
 		KEY_ENTER, KEY_KP_ENTER:
-			if state == "done" or state == "failed": get_tree().reload_current_scene()
+			if state == "done" or state == "failed":
+				if not _run_report.is_empty(): get_tree().change_scene_to_file("res://lobby.tscn")
+				else: get_tree().reload_current_scene()
 
 func toggle_tracker() -> void:
 	tracker = not tracker
@@ -525,6 +533,19 @@ func _finish(ok: bool) -> void:
 	_end_title.add_theme_color_override("font_color", Color(0.75, 0.95, 0.7) if ok else Color(0.95, 0.35, 0.3))
 	_end_info.text = "%s\n%s\n\nčas %d:%02d   zabitých %d\n\nEnter – další výjezd (nová mapa a mise)      Esc – menu" % [
 		main.get("map_name") if main.get("map_name") else "", mission.title, int(t) / 60, int(t) % 60, waves.kills]
+	var Run := preload("res://scripts/run_state.gd")
+	if Run.active and loot:
+		_run_report = Run.finish(ok, mission.title, waves.kills, loot.ammo_left() if ok else {}, loot.found_guns)
+		var r := _run_report
+		var s := "%s\n\nčas %d:%02d   zabitých %d\n\n" % [mission.title, int(t) / 60, int(t) % 60, waves.kills]
+		if ok:
+			s += "Odměna za misi  %d Kčs\nPrémie za zabité  %d Kčs\nCennosti  %d Kčs\n\nCELKEM  +%d Kčs" % [r.pay, r.bonus, r.loot, r.total]
+		else:
+			s += "Výstroj zůstala v terénu: %s\nCennosti propadly." % (", ".join(r.lost) if not r.lost.is_empty() else "nic")
+		s += "\n\nEnter – zpět na základnu"
+		_end_info.text = s
+		print("RUN výplata: ", _run_report, "  kasa ", Run.money, "  sklad ", Run.stash_guns, " ", Run.stash_ammo)
+		if _autotest: get_tree().create_timer(1.0).timeout.connect(get_tree().quit)
 	if ok:
 		main.sfx.play("round_end", 0.0)
 		if _heli_snd: _heli_snd.volume_db = 8.0
@@ -596,7 +617,7 @@ func _build_ui() -> void:
 	_end_info = _label(_end, 24)
 	_end_info.set_anchors_preset(Control.PRESET_CENTER)
 	_end_info.position = Vector2(-500, -50)
-	_end_info.size = Vector2(1000, 260)
+	_end_info.size = Vector2(1000, 420)
 	_end_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 func _update_ui() -> void:

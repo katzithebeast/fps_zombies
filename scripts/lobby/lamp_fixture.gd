@@ -48,7 +48,7 @@ func _rebuild() -> void:
 	_tube_mat=StandardMaterial3D.new()
 	_tube_mat.albedo_color=Color(0.9,0.93,0.95) if mode!="dead" else Color(0.55,0.55,0.52)
 	_tube_mat.emission_enabled=mode!="dead"
-	_tube_mat.emission=Color(0.85,0.95,1.0)
+	_tube_mat.emission=Color(0.78,0.95,0.85)
 	_tube_mat.emission_energy_multiplier=5.0
 	var tube:=_cyl(0.016,1.15,Vector3(0,-0.47,0),_tube_mat,Vector3(0,0,PI/2))
 	tube.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -61,7 +61,7 @@ func _rebuild() -> void:
 	_light.spot_angle=80.0
 	_light.spot_range=5.5
 	_light.spot_attenuation=0.7
-	_light.light_color=Color(0.86,0.94,1.0)
+	_light.light_color=Color(0.78,0.92,0.84)
 	_light.light_energy=energy
 	_light.light_volumetric_fog_energy=0.2
 	_light.shadow_enabled=shadow
@@ -69,7 +69,7 @@ func _rebuild() -> void:
 	_fill=OmniLight3D.new()
 	_fill.position=Vector3(0,-0.55,0)
 	_fill.omni_range=4.0
-	_fill.light_color=Color(0.86,0.94,1.0)
+	_fill.light_color=Color(0.78,0.92,0.84)
 	_fill.light_energy=energy*0.22
 	_fill.light_volumetric_fog_energy=0.0
 	_root.add_child(_fill)
@@ -99,9 +99,11 @@ func _cyl(r: float, h: float, pos: Vector3, m: Material, rot: Vector3) -> MeshIn
 	return mi
 
 func _process(dt: float) -> void:
-	if Engine.is_editor_hint() or _light==null or not (mode in ["flicker","rare"]): return
+	if Engine.is_editor_hint() or _light==null: return
+	var dying:=mode in ["flicker","rare"]
+	if not dying and _f<=0.0: return
 	_t-=dt
-	if _t<=0.0:
+	if dying and _t<=0.0:
 		_t=randf_range(1.5,6.0) if mode=="flicker" else randf_range(6.0,18.0)
 		_f=randf_range(0.2,1.2) if mode=="flicker" else randf_range(0.25,0.6)
 		var c:=AudioStreamPlayer3D.new()

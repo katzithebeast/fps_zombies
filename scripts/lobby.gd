@@ -32,6 +32,7 @@ var _steps:=[]
 const MAP:="res://maps/lobby_map.tscn"
 static var bake:=false
 var map: Node3D
+var base: Node             # scripts/lobby/base_run.gd (výdejna, výstroj, výjezd)
 
 func _ready() -> void:
 	add_to_group("lobby_main")
@@ -51,8 +52,16 @@ func _ready() -> void:
 			we.environment.sdfgi_enabled=false
 			we.environment.volumetric_fog_enabled=false
 	_build_runtime_sound()
+	var storm:=Node.new()
+	storm.name="Boure"
+	storm.set_script(load("res://scripts/lobby/storm.gd"))
+	add_child(storm)
 	_build_player()
 	_build_hud()
+	base=Node.new()
+	base.name="Zakladna"
+	base.set_script(load("res://scripts/lobby/base_run.gd"))
+	add_child(base)
 
 ## Vygeneruje celé křídlo kódem (původní stavba). Používá ho tools/bake_lobby.gd.
 func _generate() -> void:
@@ -164,26 +173,27 @@ func _build_environment() -> void:
 	var env:=Environment.new()
 	var sky:=Sky.new()
 	var ps:=ProceduralSkyMaterial.new()
-	ps.sky_top_color=Color(0.33,0.47,0.68)
-	ps.sky_horizon_color=Color(0.93,0.76,0.56)
-	ps.ground_horizon_color=Color(0.6,0.5,0.42)
-	ps.ground_bottom_color=Color(0.22,0.2,0.18)
-	ps.sun_angle_max=20.0
-	ps.sky_energy_multiplier=1.3
+	# noc, bouřka: skoro černé nebe (blesky ho rozsvěcí za běhu – scripts/lobby/storm.gd)
+	ps.sky_top_color=Color(0.02,0.025,0.035)
+	ps.sky_horizon_color=Color(0.05,0.055,0.065)
+	ps.ground_horizon_color=Color(0.03,0.03,0.035)
+	ps.ground_bottom_color=Color(0.01,0.01,0.012)
+	ps.sun_angle_max=1.0
+	ps.sky_energy_multiplier=1.0
 	sky.sky_material=ps
 	env.background_mode=Environment.BG_SKY
 	env.sky=sky
 	env.ambient_light_source=Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy=0.25
+	env.ambient_light_energy=0.04
 	env.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode=Environment.TONE_MAPPER_ACES
 	env.tonemap_white=6.0
-	env.tonemap_exposure=1.05
+	env.tonemap_exposure=1.15
 	env.sdfgi_enabled=true
 	env.sdfgi_use_occlusion=true
 	env.sdfgi_cascades=4
 	env.sdfgi_min_cell_size=0.1
-	env.sdfgi_energy=0.9
+	env.sdfgi_energy=0.75
 	env.sdfgi_bounce_feedback=0.5
 	env.ssao_enabled=true
 	env.ssao_radius=0.8
@@ -197,21 +207,22 @@ func _build_environment() -> void:
 	env.glow_bloom=0.04
 	env.glow_hdr_threshold=1.2
 	env.volumetric_fog_enabled=true
-	env.volumetric_fog_density=0.026
-	env.volumetric_fog_albedo=Color(0.95,0.9,0.82)
-	env.volumetric_fog_ambient_inject=0.05
+	env.volumetric_fog_density=0.034
+	env.volumetric_fog_albedo=Color(0.78,0.84,0.8)
+	env.volumetric_fog_ambient_inject=0.02
 	env.volumetric_fog_length=12.0
 	env.volumetric_fog_detail_spread=1.5
 	env.adjustment_enabled=true
-	env.adjustment_saturation=0.92
-	env.adjustment_contrast=1.06
+	env.adjustment_saturation=0.72
+	env.adjustment_contrast=1.14
 	we.environment=env
 	add_child(we)
-	# Večerní slunce zvenku, šikmo přes mříže do pokoje (teplé, kontrast proti zářivce)
+	# Blesk: jinak zhasnuté „slunce“, při úderu na zlomek vteřiny ostře nasvítí okna přes mříže
 	var sun:=DirectionalLight3D.new()
-	sun.light_color=Color(1.0,0.78,0.52)
-	sun.light_energy=4.0
-	sun.light_volumetric_fog_energy=2.6
+	sun.name="Blesk"
+	sun.light_color=Color(0.78,0.86,1.0)
+	sun.light_energy=0.0
+	sun.light_volumetric_fog_energy=2.0
 	sun.shadow_enabled=true
 	sun.shadow_blur=0.6
 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
@@ -291,6 +302,7 @@ func _build_window() -> void:
 		g.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(g)
 
+	preload("res://scripts/lobby_wing.gd").rain(self,Vector3((x0+x1)*0.5,(y0+y1)*0.5,-D-1.3),Vector3(WIN.size.x+1.6,4.0,1.6))
 	# parapet
 	slab(Vector3(x0-0.06,y0-0.04,-D-0.06),Vector3(x1+0.06,y0+0.01,-D+0.07),mat("terrazzo",0.8,Color(1.15,1.15,1.15)),true)
 	# mříže zevnitř
@@ -312,7 +324,7 @@ func _build_window() -> void:
 
 func _build_door_and_corridor() -> void:
 	# dveře pokoje 7 (dvoukřídlé plechové s okénky) – otevírají se do chodby
-	wing.double_door(DOOR.get_center().x,D+T*0.5,180.0,"closed","pokoj 7",-1.0)
+	wing.double_door(DOOR.get_center().x,D+T*0.5,180.0,"closed","pokoj 7",-1.0,"sign_quarantine.jpg",-1.0)
 	# vypínač vedle dveří
 	box(Vector3(0.08,0.12,0.02),Vector3(DOOR.end.x+0.25,1.3,D-0.01),flat(Color(0.82,0.8,0.72),0.4),false)
 
@@ -513,7 +525,6 @@ func _build_papers() -> void:
 	# cedulka na dveřích (zevnitř) a dobové papíry na zdech
 	var door: Node3D=get_node_or_null("door")
 	var dz:=_aabb(door).position.z if door else D
-	_paper("sign_quarantine.jpg",0.42,Vector3(DOOR.get_center().x-0.38,1.28,dz-0.004),Vector3(0,0,-1))
 	_paper("calendar_1993.jpg",0.3,Vector3(0.5,1.82,-D+0.006),Vector3(0,0,1),0.02)
 	_paper("poster_civil_defense.jpg",0.5,Vector3(W-0.006,1.95,0.1),Vector3(-1,0,0),-0.01)
 	# nástěnka: mapka areálu a poznámky na připínáčcích
@@ -733,13 +744,14 @@ func _build_hud() -> void:
 	_prompt.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	_toast.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	cl.add_child(dot)
-	_say("Karanténa. Pohyb WASD, přikrčení C, interakce E, Esc zpět do menu.")
+	_say("Základna FÚLZZ. Výstroj ve skříňce, výdejna v sesterně, výjezd u mříže na schodiště. Esc = menu.")
 
 func _say(t: String) -> void:
 	_toast.text=t
 	_toast_t=4.0
 
 func _input(event: InputEvent) -> void:
+	if base and base.ui_open: return
 	if event is InputEventMouseButton and event.pressed and Input.mouse_mode!=Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_ESCAPE:
