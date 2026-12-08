@@ -756,7 +756,7 @@ func _input(event: InputEvent) -> void:
 		Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_ESCAPE:
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
-		get_tree().change_scene_to_file("res://main.tscn")
+		get_node("/root/Loading").goto("res://main.tscn")
 
 func _look_target() -> Object:
 	if cam==null: return null

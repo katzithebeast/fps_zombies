@@ -325,7 +325,7 @@ func _depart() -> void:
 	Run.depart()
 	_close_panel()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	get_tree().change_scene_to_file("res://swamp.tscn")
+	get_node("/root/Loading").goto("res://swamp.tscn")
 
 func _show_report() -> void:
 	var r: Dictionary = Run.report
@@ -347,7 +347,7 @@ func _show_report() -> void:
 			_button(v, "Začít znovu", func():
 				Run.game_over()
 				_close_panel()
-				get_tree().reload_current_scene())
+				get_node("/root/Loading").reload())
 			return
 	r.shown = true
 	Run.save()

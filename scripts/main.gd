@@ -212,10 +212,10 @@ func _ready() -> void:
 	menu.resume_pressed.connect(_on_resume)
 	menu.quit_pressed.connect(func(): get_tree().quit())
 	# karanténní pokoj (lobby) – zatím samostatná scéna, Esc vrací sem
-	menu.room_pressed.connect(func(): get_tree().change_scene_to_file("res://lobby.tscn"))
+	menu.room_pressed.connect(func(): get_node("/root/Loading").goto("res://lobby.tscn"))
 	# bažina v noci (prototyp nové mapy) – samostatná scéna, Esc vrací sem
-	menu.swamp_pressed.connect(func(): get_tree().change_scene_to_file("res://swamp.tscn"))
-	menu.poolrooms_pressed.connect(func(): get_tree().change_scene_to_file("res://poolrooms.tscn"))
+	menu.swamp_pressed.connect(func(): get_node("/root/Loading").goto("res://swamp.tscn"))
+	menu.poolrooms_pressed.connect(func(): get_node("/root/Loading").goto("res://poolrooms.tscn"))
 	_setup_network()
 	_apply_look()
 	mode = ModeScript.new()

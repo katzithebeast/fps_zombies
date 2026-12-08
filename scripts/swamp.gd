@@ -88,8 +88,27 @@ var cargo_drop := Vector3.ZERO         # kam se skládají přinesené bedny
 var _reserved: Array = []              # místa už zabraná misemi
 const Director := preload("res://scripts/missions/mission_director.gd")
 
+var loading_done := true       # false, dokud se mapa staví za načítací obrazovkou (Loading.goto)
+
+## Krok stavby mapy: za načítací obrazovkou se mezi kroky překreslí, jinak nic nečeká.
+func _stage(text: String, frac: float) -> void:
+	var ld := get_node_or_null("/root/Loading")
+	if ld and ld.active: await ld.stage(text, frac)
+
+func _begin_loading() -> void:
+	var ld := get_node_or_null("/root/Loading")
+	if ld and ld.active:
+		loading_done = false
+		process_mode = Node.PROCESS_MODE_DISABLED      # _process a fyzika až nad hotovou mapou
+
+func _end_loading() -> void:
+	if not loading_done:
+		process_mode = Node.PROCESS_MODE_INHERIT
+		loading_done = true
+
 func _ready() -> void:
 	add_to_group("swamp_main")
+	_begin_loading()
 	if OS.get_environment("HLADINA_RUN") == "1":      # test: výjezd v rámci runu se startovní výstrojí
 		var Run := preload("res://scripts/run_state.gd")
 		Run.new_run()
@@ -113,30 +132,38 @@ func _ready() -> void:
 	print("Bažina: seed ", seed_used)
 	_layout()
 	_build_environment()
+	await _stage("Zvedám terén z bahna", 0.42)
 	_build_terrain()
+	await _stage("Pouštím vodu do koryt", 0.5)
 	_build_water()
 	_colliders = StaticBody3D.new()
 	_colliders.name = "Kolize_stromy"
 	add_child(_colliders)
+	await _stage("Sázím rákosí a olše", 0.56)
 	_load_variants()
 	_build_boardwalk()
 	_scatter()
+	await _stage("Zarůstá okraj lesa", 0.68)
 	if OS.get_environment("SWAMP_NOWALL") != "1": _build_forest_wall()
 	_build_fences()
 	_flush_batches()
+	await _stage("Stavím bunkr a tábor", 0.76)
 	_build_bunker()
 	_build_barrels()
 	_build_signs()
 	_build_camp()
 	_build_bounds()
+	await _stage("Stahuje se mlha a déšť", 0.82)
 	_build_rain()
 	_build_mist_banks()
 	_build_wisps()
 	_build_sound()
+	await _stage("Vysazuji četu", 0.88)
 	_build_player()
 	_build_splashes()
 	_build_post()
 	_build_hud()
+	await _stage("Rozmisťuji utopence", 0.94)
 	if player:
 		waves = load("res://scripts/swamp_waves.gd").new()
 		add_child(waves)
@@ -151,6 +178,7 @@ func _ready() -> void:
 		missions.setup_preview(self)
 	if OS.get_environment("SWAMP_SHOTS") != "":
 		_run_shots.call_deferred()
+	_end_loading()
 
 # =================================================================== rozvržení a terén
 
@@ -1848,7 +1876,7 @@ func _input(event: InputEvent) -> void:
 			KEY_ESCAPE:
 				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 				preload("res://scripts/run_state.gd").active = false      # útěk z výjezdu = výstroj je pryč
-				get_tree().change_scene_to_file("res://main.tscn")
+				get_node("/root/Loading").goto("res://main.tscn")
 			KEY_H:
 				if visor and visor.enabled: visor.wipe()
 			KEY_T:

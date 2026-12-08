@@ -399,8 +399,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	match event.physical_keycode:
 		KEY_ENTER, KEY_KP_ENTER:
 			if state == "done" or state == "failed":
-				if not _run_report.is_empty(): get_tree().change_scene_to_file("res://lobby.tscn")
-				else: get_tree().reload_current_scene()
+				if not _run_report.is_empty(): get_node("/root/Loading").goto("res://lobby.tscn")
+				else: get_node("/root/Loading").reload()
 
 func toggle_tracker() -> void:
 	tracker = not tracker
@@ -940,7 +940,7 @@ func _build_debug() -> void:
 	_btn(box, "Doplnit zdraví a náboje", func():
 		waves.health = 100.0
 		player.weapon.refill())
-	_btn(box, "Zpět do menu", func(): get_tree().change_scene_to_file("res://main.tscn"))
+	_btn(box, "Zpět do menu", func(): get_node("/root/Loading").goto("res://main.tscn"))
 
 var _leaving := false
 
@@ -950,7 +950,7 @@ func _restart_with(id: String, same_map: bool) -> void:
 	next_mission = id
 	next_seed = main.seed_used if same_map else -1
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	get_tree().reload_current_scene()
+	get_node("/root/Loading").reload()
 
 func _kill_zombies() -> void:
 	for z in waves.ZombieScript.crowd:

@@ -51,6 +51,7 @@ var _hum: AudioStreamPlayer
 
 func _ready() -> void:
 	add_to_group("swamp_main")
+	_begin_loading()
 	_load_settings()
 	var env_seed := OS.get_environment("SWAMP_SEED")
 	seed_used = int(env_seed) if env_seed != "" else int(Time.get_unix_time_from_system()) % 1000000
@@ -70,18 +71,23 @@ func _ready() -> void:
 	_make_tile_mat()
 	_layout()
 	_build_environment()
+	await _stage("Obkládám místnosti", 0.45)
 	_build_rooms()
 	var ups := 0
 	for col in rooms:
 		for r in col: ups += 1 if r.level == 1 else 0
 	print("Poolrooms: horní patro %d místností, tobogán %s, velký bazén %s" % [ups, "ano" if not slide.is_empty() else "ne", "ano" if not main_pool.is_empty() else "ne"])
+	await _stage("Napouštím bazény", 0.58)
 	_build_water()
 	_build_room_lights()
 	if OS.get_environment("POOL_DRAINED") == "1" and not main_pool.is_empty(): set_drain_level(float(main_pool.pool_floor) + 0.05)      # test: vypuštěný bazén
+	await _stage("Rozvěšuji zářivky", 0.68)
 	_build_spawn_room()
 	_build_slide()
+	await _stage("Roztírám krev po kachlích", 0.78)
 	_dress()
 	_build_sound()
+	await _stage("Vysazuji četu", 0.88)
 	_build_player()
 	if flashlight:
 		# bílé kachle odrážejí mnohem víc než bažina: slabší, ale delší kužel
@@ -114,6 +120,7 @@ func _ready() -> void:
 		missions.setup_preview(self)
 	if OS.get_environment("SWAMP_SHOTS") != "":
 		_run_shots.call_deferred()
+	_end_loading()
 
 func mission_pool() -> Array:
 	return ["crew", "clear", "cargo", "probes", "drain", "power"]
