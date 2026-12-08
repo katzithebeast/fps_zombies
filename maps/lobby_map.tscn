@@ -1,99 +1,99 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://bgd80abuwbsi1"]
 
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/terrazzo_albedo.jpg" id="1_0kiyg"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/terrazzo_normal.jpg" id="2_23ip1"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/terrazzo_rough.jpg" id="3_g78nw"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/plaster_albedo.jpg" id="4_e68gy"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/plaster_normal.jpg" id="5_56uyj"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/plaster_rough.jpg" id="6_diux0"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/paint_green_albedo.jpg" id="7_6am6u"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/paint_green_normal.jpg" id="8_pnl36"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/paint_green_rough.jpg" id="9_k4tqs"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/ceramic_tiles_albedo.jpg" id="10_mec3l"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/ceramic_tiles_normal.jpg" id="11_2085g"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/ceramic_tiles_rough.jpg" id="12_islwl"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/painted_metal_albedo.jpg" id="13_35jjg"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/painted_metal_normal.jpg" id="14_pmyqp"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/painted_metal_rough.jpg" id="15_cray4"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/glass_dirty.png" id="16_j8qfs"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/rusty_metal_albedo.jpg" id="17_mh6qc"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/rusty_metal_normal.jpg" id="18_wsp6l"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/rusty_metal_rough.jpg" id="19_2oer4"]
-[ext_resource type="Script" path="res://scripts/lobby/door_double.gd" id="20_4ahke"]
-[ext_resource type="Script" path="res://scripts/lobby/material_swap.gd" id="21_y5pus"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/blanket_albedo.jpg" id="22_j1ofs"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/blanket_normal.jpg" id="23_jkk5q"]
-[ext_resource type="PackedScene" path="res://assets/lobby/models/bed.glb" id="24_un3aw"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/old_wood_albedo.jpg" id="25_d28jx"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/old_wood_normal.jpg" id="26_u1070"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/old_wood_rough.jpg" id="27_i881v"]
-[ext_resource type="PackedScene" path="res://assets/lobby/models/table.glb" id="28_31jj2"]
-[ext_resource type="PackedScene" path="res://assets/lobby/models/radio.glb" id="29_t31mm"]
-[ext_resource type="Script" path="res://scripts/lobby/interact.gd" id="30_3o65h"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/cork_albedo.jpg" id="31_x2nns"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/cork_normal.jpg" id="32_xm42c"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/cork_rough.jpg" id="33_a1v75"]
-[ext_resource type="PackedScene" path="res://assets/lobby/models/drawers.glb" id="34_dw5w0"]
-[ext_resource type="PackedScene" path="res://assets/lobby/models/crt_tv.glb" id="35_5mloe"]
-[ext_resource type="PackedScene" path="res://assets/lobby/models/sofa.glb" id="36_2faxn"]
-[ext_resource type="PackedScene" path="res://assets/props/locker/source/locker.glb" id="37_esiic"]
-[ext_resource type="PackedScene" path="res://assets/lobby/models/sink.glb" id="38_8ailq"]
-[ext_resource type="Script" path="res://scripts/lobby/mirror.gd" id="39_jx73w"]
-[ext_resource type="Script" path="res://scripts/lobby/lamp_fixture.gd" id="40_4ivjm"]
-[ext_resource type="Texture2D" path="res://assets/lobby/decals/decal_water_1_runoff_streaks.png" id="41_v82id"]
-[ext_resource type="Texture2D" path="res://assets/lobby/decals/decal_mold_4_mixed_mold_drips.png" id="42_mwq45"]
-[ext_resource type="Texture2D" path="res://assets/lobby/decals/decal_mold_1_black_mildew.png" id="43_4hmk4"]
-[ext_resource type="Texture2D" path="res://assets/lobby/decals/decal_water_2_damp_tide_mark.png" id="44_m62nf"]
-[ext_resource type="Texture2D" path="res://assets/lobby/decals/decal_cracks_1_vertical_branching.png" id="45_41ixv"]
-[ext_resource type="Texture2D" path="res://assets/lobby/decals/decal_cracks_3_hairline_network.png" id="46_k82td"]
-[ext_resource type="Texture2D" path="res://assets/lobby/decals/decal_grime_4_greasy_finger_drag.png" id="47_i1nat"]
-[ext_resource type="Texture2D" path="res://assets/lobby/decals/decal_grime_3_dusty_abrasion.png" id="48_gv18e"]
-[ext_resource type="Texture2D" path="res://assets/lobby/decals/decal_grime_1_dark_smear.png" id="49_wtdk1"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/grunge_wall.png" id="50_fyali"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/dirt_floor_strip.png" id="51_bqphj"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/dirt_corner.png" id="52_62fhs"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/calendar_1993.jpg" id="53_wdvxp"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/poster_civil_defense.jpg" id="54_wweax"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/map_site.jpg" id="55_jybne"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/note_1.jpg" id="56_bf7v8"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/note_2.jpg" id="57_brr3j"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/note_3.jpg" id="58_unixo"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/plate_room_7.jpg" id="59_b04k6"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/plate_room_8.jpg" id="60_63bhk"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/sign_nosmoke.jpg" id="61_sg5r4"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/paper_circular.jpg" id="62_x2onw"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/paper_roster.jpg" id="63_garjh"]
-[ext_resource type="Texture2D" path="res://assets/lobby/decals/decal_mold_2_olive_green_colony.png" id="64_wmeix"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/plate_room_9.jpg" id="65_j5nsv"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/sign_stairs.jpg" id="66_vu6pr"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/linoleum_albedo.jpg" id="67_ma0i6"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/linoleum_normal.jpg" id="68_y8gcx"]
-[ext_resource type="Texture2D" path="res://assets/lobby/mats/linoleum_rough.jpg" id="69_6428u"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/plate_room_10.jpg" id="70_pd56p"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/sign_wc.jpg" id="71_p1p8c"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/sign_nurse.jpg" id="72_tvqs4"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/clock_face.jpg" id="73_esylq"]
-[ext_resource type="PackedScene" path="res://assets/props/vase/source/vase.fbx" id="74_xvjmr"]
-[ext_resource type="Script" path="res://scripts/lobby/door_single.gd" id="75_ucyqu"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/sign_exit.jpg" id="76_be4mp"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/sign_hall.jpg" id="77_smehn"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/mattress_albedo.jpg" id="78_hbcqy"]
-[ext_resource type="Texture2D" path="res://assets/lobby/decals/decal_cracks_4_impact_cracks.png" id="79_f3a37"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/glass_wired.png" id="80_f7hah"]
-[ext_resource type="PackedScene" path="res://assets/toilets/toilet.glb" id="81_ofclx"]
-[ext_resource type="PackedScene" path="res://assets/toilets/urinal.glb" id="82_mgnw1"]
-[ext_resource type="Texture2D" path="res://assets/lobby/decals/decal_mold_3_gray_fungal_threads.png" id="83_affjt"]
-[ext_resource type="Texture2D" path="res://assets/lobby/decals/decal_water_4_dirty_water_splash.png" id="84_5u5ka"]
-[ext_resource type="Texture2D" path="res://assets/lobby/decals/decal_water_3_narrow_leaks.png" id="85_k0mn6"]
-[ext_resource type="PackedScene" path="res://assets/props/shelves/source/shelves.glb" id="86_ajhwv"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/paint_cream_albedo.jpg" id="87_ek5lf"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/paint_cream_normal.jpg" id="88_snev2"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/paint_cream_rough.jpg" id="89_4qvod"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/books.jpg" id="90_32w18"]
-[ext_resource type="PackedScene" path="res://assets/props/vending/source/vending.fbx" id="91_7q3uu"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/dust_mote.png" id="92_mq78f"]
-[ext_resource type="PackedScene" path="res://assets/lobby/models/multimeter.glb" id="93_ldyjh"]
-[ext_resource type="Texture2D" path="res://assets/lobby/gen/window_view.jpg" id="94_37jj5"]
+[ext_resource type="Texture2D" uid="uid://dpbrhemkkkh5g" path="res://assets/lobby/mats/terrazzo_albedo.jpg" id="1_0kiyg"]
+[ext_resource type="Texture2D" uid="uid://c3cmnk62ew84" path="res://assets/lobby/mats/terrazzo_normal.jpg" id="2_23ip1"]
+[ext_resource type="Texture2D" uid="uid://wq026ypwnav6" path="res://assets/lobby/mats/terrazzo_rough.jpg" id="3_g78nw"]
+[ext_resource type="Texture2D" uid="uid://blc56bnw1q04u" path="res://assets/lobby/gen/plaster_albedo.jpg" id="4_e68gy"]
+[ext_resource type="Texture2D" uid="uid://dr35ckwthdx27" path="res://assets/lobby/gen/plaster_normal.jpg" id="5_56uyj"]
+[ext_resource type="Texture2D" uid="uid://7b7808sqs0fy" path="res://assets/lobby/gen/plaster_rough.jpg" id="6_diux0"]
+[ext_resource type="Texture2D" uid="uid://ds3x0dgbrjvd" path="res://assets/lobby/gen/paint_green_albedo.jpg" id="7_6am6u"]
+[ext_resource type="Texture2D" uid="uid://57xf8chfuhgc" path="res://assets/lobby/gen/paint_green_normal.jpg" id="8_pnl36"]
+[ext_resource type="Texture2D" uid="uid://ms0irm53swvi" path="res://assets/lobby/gen/paint_green_rough.jpg" id="9_k4tqs"]
+[ext_resource type="Texture2D" uid="uid://ckhjuy3inb82h" path="res://assets/lobby/mats/ceramic_tiles_albedo.jpg" id="10_mec3l"]
+[ext_resource type="Texture2D" uid="uid://b7rq7gjomqps8" path="res://assets/lobby/mats/ceramic_tiles_normal.jpg" id="11_2085g"]
+[ext_resource type="Texture2D" uid="uid://jcv4p1m3ruyi" path="res://assets/lobby/mats/ceramic_tiles_rough.jpg" id="12_islwl"]
+[ext_resource type="Texture2D" uid="uid://2tgnuvegi0wk" path="res://assets/lobby/mats/painted_metal_albedo.jpg" id="13_35jjg"]
+[ext_resource type="Texture2D" uid="uid://csg6bf3pd76cy" path="res://assets/lobby/mats/painted_metal_normal.jpg" id="14_pmyqp"]
+[ext_resource type="Texture2D" uid="uid://8e2qck06nw5q" path="res://assets/lobby/mats/painted_metal_rough.jpg" id="15_cray4"]
+[ext_resource type="Texture2D" uid="uid://dftf0mqd5onv7" path="res://assets/lobby/gen/glass_dirty.png" id="16_j8qfs"]
+[ext_resource type="Texture2D" uid="uid://domsuree2reur" path="res://assets/lobby/mats/rusty_metal_albedo.jpg" id="17_mh6qc"]
+[ext_resource type="Texture2D" uid="uid://62gdbuykd205" path="res://assets/lobby/mats/rusty_metal_normal.jpg" id="18_wsp6l"]
+[ext_resource type="Texture2D" uid="uid://b6cethfklno4n" path="res://assets/lobby/mats/rusty_metal_rough.jpg" id="19_2oer4"]
+[ext_resource type="Script" uid="uid://dim0att22578s" path="res://scripts/lobby/door_double.gd" id="20_4ahke"]
+[ext_resource type="Script" uid="uid://11b828rrmjqr" path="res://scripts/lobby/material_swap.gd" id="21_y5pus"]
+[ext_resource type="Texture2D" uid="uid://cw8wlcabvlhlc" path="res://assets/lobby/gen/blanket_albedo.jpg" id="22_j1ofs"]
+[ext_resource type="Texture2D" uid="uid://56okux785f2i" path="res://assets/lobby/gen/blanket_normal.jpg" id="23_jkk5q"]
+[ext_resource type="PackedScene" uid="uid://dprcn752ku287" path="res://assets/lobby/models/bed.glb" id="24_un3aw"]
+[ext_resource type="Texture2D" uid="uid://frw88a3bc1fw" path="res://assets/lobby/mats/old_wood_albedo.jpg" id="25_d28jx"]
+[ext_resource type="Texture2D" uid="uid://dt2pbj4f4tvdl" path="res://assets/lobby/mats/old_wood_normal.jpg" id="26_u1070"]
+[ext_resource type="Texture2D" uid="uid://c2bo57xuvy06h" path="res://assets/lobby/mats/old_wood_rough.jpg" id="27_i881v"]
+[ext_resource type="PackedScene" uid="uid://c01j8gkfnsj25" path="res://assets/lobby/models/table.glb" id="28_31jj2"]
+[ext_resource type="PackedScene" uid="uid://du3owd6q06hkt" path="res://assets/lobby/models/radio.glb" id="29_t31mm"]
+[ext_resource type="Script" uid="uid://cggmryhrstkpa" path="res://scripts/lobby/interact.gd" id="30_3o65h"]
+[ext_resource type="Texture2D" uid="uid://6sgpgi70f1wc" path="res://assets/lobby/mats/cork_albedo.jpg" id="31_x2nns"]
+[ext_resource type="Texture2D" uid="uid://6xirvike0owj" path="res://assets/lobby/mats/cork_normal.jpg" id="32_xm42c"]
+[ext_resource type="Texture2D" uid="uid://c08o8321mxbq2" path="res://assets/lobby/mats/cork_rough.jpg" id="33_a1v75"]
+[ext_resource type="PackedScene" uid="uid://dde2e2yoraret" path="res://assets/lobby/models/drawers.glb" id="34_dw5w0"]
+[ext_resource type="PackedScene" uid="uid://lb3v1fcob2au" path="res://assets/lobby/models/crt_tv.glb" id="35_5mloe"]
+[ext_resource type="PackedScene" uid="uid://bjnlboqq5ltqg" path="res://assets/lobby/models/sofa.glb" id="36_2faxn"]
+[ext_resource type="PackedScene" uid="uid://cru8giddfdynu" path="res://assets/props/locker/source/locker.glb" id="37_esiic"]
+[ext_resource type="PackedScene" uid="uid://brxipg36c6hw" path="res://assets/lobby/models/sink.glb" id="38_8ailq"]
+[ext_resource type="Script" uid="uid://c65tun8dhn3ek" path="res://scripts/lobby/mirror.gd" id="39_jx73w"]
+[ext_resource type="Script" uid="uid://kny1mwno5r3d" path="res://scripts/lobby/lamp_fixture.gd" id="40_4ivjm"]
+[ext_resource type="Texture2D" uid="uid://b0k025ckq3smo" path="res://assets/lobby/decals/decal_water_1_runoff_streaks.png" id="41_v82id"]
+[ext_resource type="Texture2D" uid="uid://brjunk1f6chdo" path="res://assets/lobby/decals/decal_mold_4_mixed_mold_drips.png" id="42_mwq45"]
+[ext_resource type="Texture2D" uid="uid://dlt3oplj1ae6c" path="res://assets/lobby/decals/decal_mold_1_black_mildew.png" id="43_4hmk4"]
+[ext_resource type="Texture2D" uid="uid://cyev7bw0d1wtx" path="res://assets/lobby/decals/decal_water_2_damp_tide_mark.png" id="44_m62nf"]
+[ext_resource type="Texture2D" uid="uid://dipa7354ae6af" path="res://assets/lobby/decals/decal_cracks_1_vertical_branching.png" id="45_41ixv"]
+[ext_resource type="Texture2D" uid="uid://xrnpuiqpsxen" path="res://assets/lobby/decals/decal_cracks_3_hairline_network.png" id="46_k82td"]
+[ext_resource type="Texture2D" uid="uid://3wmb6v3pxjci" path="res://assets/lobby/decals/decal_grime_4_greasy_finger_drag.png" id="47_i1nat"]
+[ext_resource type="Texture2D" uid="uid://dnsd451liwwpx" path="res://assets/lobby/decals/decal_grime_3_dusty_abrasion.png" id="48_gv18e"]
+[ext_resource type="Texture2D" uid="uid://fo8t2hg4qcnq" path="res://assets/lobby/decals/decal_grime_1_dark_smear.png" id="49_wtdk1"]
+[ext_resource type="Texture2D" uid="uid://2jd5igcnhijq" path="res://assets/lobby/gen/grunge_wall.png" id="50_fyali"]
+[ext_resource type="Texture2D" uid="uid://dqpjmxw3pmybs" path="res://assets/lobby/gen/dirt_floor_strip.png" id="51_bqphj"]
+[ext_resource type="Texture2D" uid="uid://b5nf550nxmfdg" path="res://assets/lobby/gen/dirt_corner.png" id="52_62fhs"]
+[ext_resource type="Texture2D" uid="uid://bga3vtwcl7857" path="res://assets/lobby/gen/calendar_1993.jpg" id="53_wdvxp"]
+[ext_resource type="Texture2D" uid="uid://clsrowgia5ihv" path="res://assets/lobby/gen/poster_civil_defense.jpg" id="54_wweax"]
+[ext_resource type="Texture2D" uid="uid://cfuh37pajmd54" path="res://assets/lobby/gen/map_site.jpg" id="55_jybne"]
+[ext_resource type="Texture2D" uid="uid://baq6aqiv7ajbp" path="res://assets/lobby/gen/note_1.jpg" id="56_bf7v8"]
+[ext_resource type="Texture2D" uid="uid://cosjfmxxj3qoa" path="res://assets/lobby/gen/note_2.jpg" id="57_brr3j"]
+[ext_resource type="Texture2D" uid="uid://b7s6f7cy0a4b4" path="res://assets/lobby/gen/note_3.jpg" id="58_unixo"]
+[ext_resource type="Texture2D" uid="uid://dixmmf211kmpu" path="res://assets/lobby/gen/plate_room_7.jpg" id="59_b04k6"]
+[ext_resource type="Texture2D" uid="uid://ccgltbnppt511" path="res://assets/lobby/gen/plate_room_8.jpg" id="60_63bhk"]
+[ext_resource type="Texture2D" uid="uid://bsngbp05mb701" path="res://assets/lobby/gen/sign_nosmoke.jpg" id="61_sg5r4"]
+[ext_resource type="Texture2D" uid="uid://doghgnm6u4ju6" path="res://assets/lobby/gen/paper_circular.jpg" id="62_x2onw"]
+[ext_resource type="Texture2D" uid="uid://r2avesr6jmsj" path="res://assets/lobby/gen/paper_roster.jpg" id="63_garjh"]
+[ext_resource type="Texture2D" uid="uid://cc0at7e4puq3p" path="res://assets/lobby/decals/decal_mold_2_olive_green_colony.png" id="64_wmeix"]
+[ext_resource type="Texture2D" uid="uid://f6xbyjy6xbhn" path="res://assets/lobby/gen/plate_room_9.jpg" id="65_j5nsv"]
+[ext_resource type="Texture2D" uid="uid://cuoi6xdp6c7yf" path="res://assets/lobby/gen/sign_stairs.jpg" id="66_vu6pr"]
+[ext_resource type="Texture2D" uid="uid://kapiirk30xde" path="res://assets/lobby/mats/linoleum_albedo.jpg" id="67_ma0i6"]
+[ext_resource type="Texture2D" uid="uid://cdij8mg4dynsa" path="res://assets/lobby/mats/linoleum_normal.jpg" id="68_y8gcx"]
+[ext_resource type="Texture2D" uid="uid://di32mt12oadvh" path="res://assets/lobby/mats/linoleum_rough.jpg" id="69_6428u"]
+[ext_resource type="Texture2D" uid="uid://dfxn8twlq2gaw" path="res://assets/lobby/gen/plate_room_10.jpg" id="70_pd56p"]
+[ext_resource type="Texture2D" uid="uid://tflojl65gwx2" path="res://assets/lobby/gen/sign_wc.jpg" id="71_p1p8c"]
+[ext_resource type="Texture2D" uid="uid://b2x41f6ppfc1r" path="res://assets/lobby/gen/sign_nurse.jpg" id="72_tvqs4"]
+[ext_resource type="Texture2D" uid="uid://dk7hn6tx35pu7" path="res://assets/lobby/gen/clock_face.jpg" id="73_esylq"]
+[ext_resource type="PackedScene" uid="uid://cc71qwkffapsu" path="res://assets/props/vase/source/vase.fbx" id="74_xvjmr"]
+[ext_resource type="Script" uid="uid://cubas5w6di1o4" path="res://scripts/lobby/door_single.gd" id="75_ucyqu"]
+[ext_resource type="Texture2D" uid="uid://csrrtc2trl0eq" path="res://assets/lobby/gen/sign_exit.jpg" id="76_be4mp"]
+[ext_resource type="Texture2D" uid="uid://bl02xfc0brq0l" path="res://assets/lobby/gen/sign_hall.jpg" id="77_smehn"]
+[ext_resource type="Texture2D" uid="uid://b23ji0mg3hl5a" path="res://assets/lobby/gen/mattress_albedo.jpg" id="78_hbcqy"]
+[ext_resource type="Texture2D" uid="uid://d0gxg3voqdpk3" path="res://assets/lobby/decals/decal_cracks_4_impact_cracks.png" id="79_f3a37"]
+[ext_resource type="Texture2D" uid="uid://dj4jix8hjefc7" path="res://assets/lobby/gen/glass_wired.png" id="80_f7hah"]
+[ext_resource type="PackedScene" uid="uid://53b2s6ajtrv4" path="res://assets/toilets/toilet.glb" id="81_ofclx"]
+[ext_resource type="PackedScene" uid="uid://b2aubabercrow" path="res://assets/toilets/urinal.glb" id="82_mgnw1"]
+[ext_resource type="Texture2D" uid="uid://ccxv7avn45ahc" path="res://assets/lobby/decals/decal_mold_3_gray_fungal_threads.png" id="83_affjt"]
+[ext_resource type="Texture2D" uid="uid://cj6q0p3bcsnha" path="res://assets/lobby/decals/decal_water_4_dirty_water_splash.png" id="84_5u5ka"]
+[ext_resource type="Texture2D" uid="uid://bkcaxw7fwlk36" path="res://assets/lobby/decals/decal_water_3_narrow_leaks.png" id="85_k0mn6"]
+[ext_resource type="PackedScene" uid="uid://phphmft5ibu8" path="res://assets/props/shelves/source/shelves.glb" id="86_ajhwv"]
+[ext_resource type="Texture2D" uid="uid://dofnklysabpve" path="res://assets/lobby/gen/paint_cream_albedo.jpg" id="87_ek5lf"]
+[ext_resource type="Texture2D" uid="uid://cjwn6wac1wys1" path="res://assets/lobby/gen/paint_cream_normal.jpg" id="88_snev2"]
+[ext_resource type="Texture2D" uid="uid://bgeq0h6nkw08u" path="res://assets/lobby/gen/paint_cream_rough.jpg" id="89_4qvod"]
+[ext_resource type="Texture2D" uid="uid://c8gaux8y17euq" path="res://assets/lobby/gen/books.jpg" id="90_32w18"]
+[ext_resource type="PackedScene" uid="uid://crn7urvh8djg4" path="res://assets/props/vending/source/vending.fbx" id="91_7q3uu"]
+[ext_resource type="Texture2D" uid="uid://j3e3explhekl" path="res://assets/lobby/gen/dust_mote.png" id="92_mq78f"]
+[ext_resource type="PackedScene" uid="uid://c3fq4a4rd4wrj" path="res://assets/lobby/models/multimeter.glb" id="93_ldyjh"]
+[ext_resource type="Texture2D" uid="uid://cdvo30haponaw" path="res://assets/lobby/gen/window_view.jpg" id="94_37jj5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ksv3j"]
 albedo_texture = ExtResource("1_0kiyg")
@@ -1632,47 +1632,6 @@ size = Vector3(0.119999886, 1.47, 1.0999999)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_75lcg"]
 size = Vector3(0.119999886, 1.47, 1.0999999)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ga7bk"]
-albedo_color = Color(0.15, 0.25, 0.2, 1)
-metallic = 0.5
-roughness = 0.4
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_kq8js"]
-top_radius = 0.02
-bottom_radius = 0.02
-height = 2.7
-radial_segments = 12
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_p5u4c"]
-top_radius = 0.012
-bottom_radius = 0.012
-height = 0.95
-radial_segments = 12
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_pi2jk"]
-top_radius = 0.012
-bottom_radius = 0.012
-height = 0.95
-radial_segments = 12
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_u3fbe"]
-top_radius = 0.012
-bottom_radius = 0.012
-height = 0.95
-radial_segments = 12
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_2n3uw"]
-top_radius = 0.012
-bottom_radius = 0.012
-height = 0.95
-radial_segments = 12
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_2xoi7"]
-top_radius = 0.012
-bottom_radius = 0.012
-height = 0.95
-radial_segments = 12
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plenc"]
 albedo_color = Color(0.7, 0.68, 0.66, 1)
@@ -3377,12 +3336,6 @@ albedo_color = Color(0.15, 0.3, 0.2, 1)
 metallic = 0.3
 roughness = 0.4
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_x144r"]
-top_radius = 0.09
-bottom_radius = 0.09
-height = 0.12
-radial_segments = 12
-
 [sub_resource type="CylinderMesh" id="CylinderMesh_8j3xl"]
 top_radius = 0.01
 bottom_radius = 0.01
@@ -4376,7 +4329,7 @@ transparency = 1
 albedo_color = Color(0.9, 0.9, 0.88, 0.55)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ue8xn"]
-size = Vector3(0.01, 0.15, 1.7)
+size = Vector3(0.01, 0.15, 1.517041)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lwq3u"]
 albedo_color = Color(0.15, 0.15, 0.15, 1)
@@ -5450,7 +5403,7 @@ material = SubResource("StandardMaterial3D_u64j4")
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_7/bed" unique_id=1302573476 instance=ExtResource("24_un3aw")]
+[node name="Sketchfab_Scene" parent="Pokoj_7/bed" unique_id=1302573476 instance=ExtResource("24_un3aw")]
 transform = Transform3D(0.0095, 0, 0, 0, 0.0095, 0, 0, 0, 0.0095, 0, 0, 0)
 
 [node name="Interakce" type="StaticBody3D" parent="Pokoj_7" unique_id=233828391]
@@ -5484,7 +5437,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, -1.5348058)
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_7/table" unique_id=1499071179 instance=ExtResource("28_31jj2")]
+[node name="Sketchfab_Scene" parent="Pokoj_7/table" unique_id=1499071179 instance=ExtResource("28_31jj2")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 
 [node name="Interakce_2" type="StaticBody3D" parent="Pokoj_7" unique_id=2056087808]
@@ -5496,8 +5449,8 @@ shape = SubResource("BoxShape3D_3ppn5")
 [node name="radio" type="Node3D" parent="Pokoj_7" unique_id=503677324]
 transform = Transform3D(0.9781476, 0, -0.2079117, 0, 1, 0, 0.2079117, 0, 0.9781476, 1.0715244, 0.80114454, -1.7212645)
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_7/radio" unique_id=1535639556 instance=ExtResource("29_t31mm")]
-transform = Transform3D(0.00229, 0, 0, 0, 0.00229, 0, 0, 0, 0.00229, 0, 0, 0)
+[node name="Sketchfab_Scene" parent="Pokoj_7/radio" unique_id=1535639556 instance=ExtResource("29_t31mm")]
+transform = Transform3D(0.00229, 0, 0, 0, 0.00229, 0, 0, 0, 0.00229, 0.106610894, 0, -0.022660851)
 
 [node name="Interakce_3" type="StaticBody3D" parent="Pokoj_7" unique_id=699323972]
 script = ExtResource("30_3o65h")
@@ -5539,7 +5492,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.244, 6.258489e-08, 0.95000
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_7/drawers" unique_id=145351477 instance=ExtResource("34_dw5w0")]
+[node name="Sketchfab_Scene" parent="Pokoj_7/drawers" unique_id=145351477 instance=ExtResource("34_dw5w0")]
 transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 0, 0, 0)
 
 [node name="Interakce_4" type="StaticBody3D" parent="Pokoj_7" unique_id=452167658]
@@ -5551,8 +5504,8 @@ shape = SubResource("BoxShape3D_rsqm1")
 [node name="crt_tv" type="Node3D" parent="Pokoj_7" unique_id=843387886]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.2427683, 0.81064063, 0.95000005)
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_7/crt_tv" unique_id=404895321 instance=ExtResource("35_5mloe")]
-transform = Transform3D(0.044, 0, 0, 0, 0.044, 0, 0, 0, 0.044, 0, 0, 0)
+[node name="Sketchfab_Scene" parent="Pokoj_7/crt_tv" unique_id=404895321 instance=ExtResource("35_5mloe")]
+transform = Transform3D(0.038277023, 0, 0.02169953, 0, 0.044, 0, -0.02169953, 0, 0.038277023, 0, 0, 0)
 
 [node name="Interakce_5" type="StaticBody3D" parent="Pokoj_7" unique_id=184728591]
 script = ExtResource("30_3o65h")
@@ -5569,8 +5522,8 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.00
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_7/sofa" unique_id=58416208 instance=ExtResource("36_2faxn")]
-transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 0, 0, 0)
+[node name="Sketchfab_Scene" parent="Pokoj_7/sofa" unique_id=58416208 instance=ExtResource("36_2faxn")]
+transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, -0.2506069, 0, 0)
 
 [node name="Interakce_6" type="StaticBody3D" parent="Pokoj_7" unique_id=1702182621]
 
@@ -5583,7 +5536,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.45
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":ExtResource("30_3o65h"),"prompt":"[E] Skříňka","action":"","message":"Skříňka s oblekem. Skiny přijdou sem.","metadata/prompt":"[E] Skříňka")
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_7/locker" unique_id=2128103313 instance=ExtResource("37_esiic")]
+[node name="Sketchfab_Scene" parent="Pokoj_7/locker" unique_id=2128103313 instance=ExtResource("37_esiic")]
 
 [node name="Interakce_7" type="StaticBody3D" parent="Pokoj_7" unique_id=427848067]
 script = ExtResource("30_3o65h")
@@ -5600,8 +5553,8 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.59
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_7/sink" unique_id=322850728 instance=ExtResource("38_8ailq")]
-transform = Transform3D(0.0095, 0, 0, 0, 0.0095, 0, 0, 0, 0.0095, 0, 0, 0)
+[node name="Sketchfab_Scene" parent="Pokoj_7/sink" unique_id=322850728 instance=ExtResource("38_8ailq")]
+transform = Transform3D(0.0095, 0, 0, 0, 0.0095, 0, 0, 0, 0.0095, 0, -0.009269476, 0)
 
 [node name="Interakce_8" type="StaticBody3D" parent="Pokoj_7" unique_id=1147049763]
 
@@ -5955,7 +5908,7 @@ shape = SubResource("BoxShape3D_euekm")
 [node name="Interakce_25" type="StaticBody3D" parent="Pokoj_7" unique_id=17335983]
 
 [node name="@CollisionShape3D@1324" type="CollisionShape3D" parent="Pokoj_7/Interakce_25" unique_id=265331374]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2683876, 0.498781, 6.85)
+transform = Transform3D(-0.99984795, 0, 0.017434876, 0, 1, 0, -0.017434876, 0, -0.99984795, 3.2775872, 0.498781, 5.1551538)
 shape = SubResource("BoxShape3D_uovse")
 
 [node name="Interakce_26" type="StaticBody3D" parent="Pokoj_7" unique_id=1535111232]
@@ -6435,7 +6388,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.63
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_8/Vybaveni_6" unique_id=1296064442 instance=ExtResource("24_un3aw")]
+[node name="Sketchfab_Scene" parent="Pokoj_8/Vybaveni_6" unique_id=1296064442 instance=ExtResource("24_un3aw")]
 transform = Transform3D(0.0095, 0, 0, 0, 0.0095, 0, 0, 0, 0.0095, 0, 0, 0)
 
 [node name="Vybaveni_7" type="Node3D" parent="Pokoj_8" unique_id=1045936080]
@@ -6443,7 +6396,7 @@ transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.9902
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_8/Vybaveni_7" unique_id=306098271 instance=ExtResource("28_31jj2")]
+[node name="Sketchfab_Scene" parent="Pokoj_8/Vybaveni_7" unique_id=306098271 instance=ExtResource("28_31jj2")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 
 [node name="Vybaveni_8" type="Node3D" parent="Pokoj_8" unique_id=675501866]
@@ -6494,7 +6447,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.73
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_8/Vybaveni_9" unique_id=890295233 instance=ExtResource("34_dw5w0")]
+[node name="Sketchfab_Scene" parent="Pokoj_8/Vybaveni_9" unique_id=890295233 instance=ExtResource("34_dw5w0")]
 transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 0, 0, 0)
 
 [node name="Papir_22" type="MeshInstance3D" parent="Pokoj_8" unique_id=1458288198]
@@ -6991,7 +6944,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.13
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_9/Vybaveni_11" unique_id=831669002 instance=ExtResource("24_un3aw")]
+[node name="Sketchfab_Scene" parent="Pokoj_9/Vybaveni_11" unique_id=831669002 instance=ExtResource("24_un3aw")]
 transform = Transform3D(0.0095, 0, 0, 0, 0.0095, 0, 0, 0, 0.0095, 0, 0, 0)
 
 [node name="Vybaveni_12" type="Node3D" parent="Pokoj_9" unique_id=426246074]
@@ -6999,7 +6952,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 0, -1.5148058)
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_9/Vybaveni_12" unique_id=592870562 instance=ExtResource("28_31jj2")]
+[node name="Sketchfab_Scene" parent="Pokoj_9/Vybaveni_12" unique_id=592870562 instance=ExtResource("28_31jj2")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 
 [node name="Vybaveni_13" type="Node3D" parent="Pokoj_9" unique_id=682536333]
@@ -7050,7 +7003,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 13.2
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_9/Vybaveni_14" unique_id=827237050 instance=ExtResource("34_dw5w0")]
+[node name="Sketchfab_Scene" parent="Pokoj_9/Vybaveni_14" unique_id=827237050 instance=ExtResource("34_dw5w0")]
 transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 0, 0, 0)
 
 [node name="Spina_40" type="Decal" parent="Pokoj_9" unique_id=1362175885]
@@ -7301,36 +7254,6 @@ mesh = SubResource("BoxMesh_ih8yb")
 
 [node name="@CollisionShape3D@753" type="CollisionShape3D" parent="Schodiste/Zed_34/@StaticBody3D@754" unique_id=664949670]
 shape = SubResource("BoxShape3D_75lcg")
-
-[node name="Trubka_19" type="MeshInstance3D" parent="Schodiste" unique_id=1556705756]
-transform = Transform3D(0.5189782, -0.85478747, 0, 0.85478747, 0.5189782, 0, 0, 0, 1, -5.86, 0, 3.27)
-material_override = SubResource("StandardMaterial3D_ga7bk")
-mesh = SubResource("CylinderMesh_kq8js")
-
-[node name="Trubka_20" type="MeshInstance3D" parent="Schodiste" unique_id=1747252124]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.85, 0.07, 3.27)
-material_override = SubResource("StandardMaterial3D_ga7bk")
-mesh = SubResource("CylinderMesh_p5u4c")
-
-[node name="Trubka_21" type="MeshInstance3D" parent="Schodiste" unique_id=1009003834]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.35, -0.236, 3.27)
-material_override = SubResource("StandardMaterial3D_ga7bk")
-mesh = SubResource("CylinderMesh_pi2jk")
-
-[node name="Trubka_22" type="MeshInstance3D" parent="Schodiste" unique_id=320474756]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.85, -0.542, 3.27)
-material_override = SubResource("StandardMaterial3D_ga7bk")
-mesh = SubResource("CylinderMesh_u3fbe")
-
-[node name="Trubka_23" type="MeshInstance3D" parent="Schodiste" unique_id=1749952892]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.35, -0.848, 3.27)
-material_override = SubResource("StandardMaterial3D_ga7bk")
-mesh = SubResource("CylinderMesh_2n3uw")
-
-[node name="Trubka_24" type="MeshInstance3D" parent="Schodiste" unique_id=1706797022]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.85, -1.154, 3.27)
-material_override = SubResource("StandardMaterial3D_ga7bk")
-mesh = SubResource("CylinderMesh_2xoi7")
 
 [node name="Trubka_25" type="MeshInstance3D" parent="Schodiste" unique_id=565256936]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.6, 2.15)
@@ -7669,7 +7592,7 @@ material_override = SubResource("StandardMaterial3D_vuwny")
 mesh = SubResource("QuadMesh_64eed")
 
 [node name="Papir_14" type="MeshInstance3D" parent="Chodba" unique_id=527095762]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.74, 2.42, 4.344)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.74, 2.2270904, 4.344)
 material_override = SubResource("StandardMaterial3D_tpiwc")
 mesh = SubResource("QuadMesh_gkyy3")
 
@@ -7677,12 +7600,12 @@ mesh = SubResource("QuadMesh_gkyy3")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.5, 0, 2.39)
 
 [node name="@MeshInstance3D@420" type="MeshInstance3D" parent="Chodba/Vybaveni" unique_id=1572715819]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.13)
+transform = Transform3D(-0.9997072, 0, -0.024196973, 0, 1, 0, 0.024196973, 0, -0.9997072, 0.0016937256, 0.45, 0.00997901)
 material_override = SubResource("StandardMaterial3D_l5mtc")
 mesh = SubResource("BoxMesh_v2agk")
 
 [node name="@MeshInstance3D@421" type="MeshInstance3D" parent="Chodba/Vybaveni" unique_id=1382535630]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+transform = Transform3D(-0.9997072, 0, -0.024196973, 0, 1, 0, 0.024196973, 0, -0.9997072, -0.0014519691, 0.45, -0.11998272)
 material_override = SubResource("StandardMaterial3D_l5mtc")
 mesh = SubResource("BoxMesh_lyrq2")
 
@@ -7692,47 +7615,47 @@ mesh = SubResource("BoxMesh_lyrq2")
 shape = SubResource("BoxShape3D_g312o")
 
 [node name="@MeshInstance3D@424" type="MeshInstance3D" parent="Chodba/Vybaveni" unique_id=414248260]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.13)
+transform = Transform3D(-0.9997072, 0, -0.024196973, 0, 1, 0, 0.024196973, 0, -0.9997072, -0.004597664, 0.45, -0.24994469)
 material_override = SubResource("StandardMaterial3D_l5mtc")
 mesh = SubResource("BoxMesh_8byb5")
 
 [node name="@MeshInstance3D@425" type="MeshInstance3D" parent="Chodba/Vybaveni" unique_id=1314785145]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, -0.21)
+transform = Transform3D(-0.9997072, 0, -0.024196973, 0, 1, 0, 0.024196973, 0, -0.9997072, 0.0036296844, 0.62, 0.08995581)
 material_override = SubResource("StandardMaterial3D_l5mtc")
 mesh = SubResource("BoxMesh_ba5ll")
 
 [node name="@MeshInstance3D@426" type="MeshInstance3D" parent="Chodba/Vybaveni" unique_id=346359456]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, -0.21)
+transform = Transform3D(-0.9997072, 0, -0.024196973, 0, 1, 0, 0.024196973, 0, -0.9997072, 0.0036296844, 0.76, 0.08995581)
 material_override = SubResource("StandardMaterial3D_l5mtc")
 mesh = SubResource("BoxMesh_mr410")
 
 [node name="@MeshInstance3D@427" type="MeshInstance3D" parent="Chodba/Vybaveni" unique_id=115843287]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.225, 0.12)
+transform = Transform3D(-0.9997072, 0, -0.024196973, 0, 1, 0, 0.024196973, 0, -0.9997072, 0.57547474, 0.225, -0.25398207)
 material_override = SubResource("StandardMaterial3D_2cyxr")
 mesh = SubResource("BoxMesh_j7kbf")
 
 [node name="@MeshInstance3D@428" type="MeshInstance3D" parent="Chodba/Vybaveni" unique_id=175605407]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.45, -0.2)
+transform = Transform3D(-0.9997072, 0, -0.024196973, 0, 1, 0, 0.024196973, 0, -0.9997072, 0.5832176, 0.45, 0.065924406)
 material_override = SubResource("StandardMaterial3D_2cyxr")
 mesh = SubResource("BoxMesh_br6s8")
 
 [node name="@MeshInstance3D@429" type="MeshInstance3D" parent="Chodba/Vybaveni" unique_id=175288213]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.42, -0.04)
+transform = Transform3D(-0.9997072, 0, -0.024196973, 0, 1, 0, 0.024196973, 0, -0.9997072, 0.5793462, 0.42, -0.09402871)
 material_override = SubResource("StandardMaterial3D_2cyxr")
 mesh = SubResource("BoxMesh_5dtyt")
 
 [node name="@MeshInstance3D@430" type="MeshInstance3D" parent="Chodba/Vybaveni" unique_id=932633147]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.225, 0.12)
+transform = Transform3D(-0.9997072, 0, -0.024196973, 0, 1, 0, 0.024196973, 0, -0.9997072, -0.5841856, 0.225, -0.22591352)
 material_override = SubResource("StandardMaterial3D_2cyxr")
 mesh = SubResource("BoxMesh_meswi")
 
 [node name="@MeshInstance3D@431" type="MeshInstance3D" parent="Chodba/Vybaveni" unique_id=1709625074]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.45, -0.2)
+transform = Transform3D(-0.9997072, 0, -0.024196973, 0, 1, 0, 0.024196973, 0, -0.9997072, -0.5764427, 0.45, 0.09399271)
 material_override = SubResource("StandardMaterial3D_2cyxr")
 mesh = SubResource("BoxMesh_7mspc")
 
 [node name="@MeshInstance3D@432" type="MeshInstance3D" parent="Chodba/Vybaveni" unique_id=1135104567]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.42, -0.04)
+transform = Transform3D(-0.9997072, 0, -0.024196973, 0, 1, 0, 0.024196973, 0, -0.9997072, -0.58031416, 0.42, -0.065960646)
 material_override = SubResource("StandardMaterial3D_2cyxr")
 mesh = SubResource("BoxMesh_d1s2a")
 
@@ -7740,12 +7663,12 @@ mesh = SubResource("BoxMesh_d1s2a")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7, 0, 4.11)
 
 [node name="@MeshInstance3D@434" type="MeshInstance3D" parent="Chodba/Vybaveni_2" unique_id=1229911149]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.13)
+transform = Transform3D(-0.9995499, 0, 0.02999872, 0, 1, 0, -0.02999872, 0, -0.9995499, -0.0020990372, 0.45, 0.009968758)
 material_override = SubResource("StandardMaterial3D_l5mtc")
 mesh = SubResource("BoxMesh_kp87w")
 
 [node name="@MeshInstance3D@435" type="MeshInstance3D" parent="Chodba/Vybaveni_2" unique_id=1775977437]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+transform = Transform3D(-0.9995499, 0, 0.02999872, 0, 1, 0, -0.02999872, 0, -0.9995499, 0.001801014, 0.45, -0.119972944)
 material_override = SubResource("StandardMaterial3D_l5mtc")
 mesh = SubResource("BoxMesh_f7dro")
 
@@ -7755,47 +7678,47 @@ mesh = SubResource("BoxMesh_f7dro")
 shape = SubResource("BoxShape3D_jui2f")
 
 [node name="@MeshInstance3D@438" type="MeshInstance3D" parent="Chodba/Vybaveni_2" unique_id=150013042]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.13)
+transform = Transform3D(-0.9995499, 0, 0.02999872, 0, 1, 0, -0.02999872, 0, -0.9995499, 0.005700588, 0.45, -0.24991441)
 material_override = SubResource("StandardMaterial3D_l5mtc")
 mesh = SubResource("BoxMesh_fcvv0")
 
 [node name="@MeshInstance3D@439" type="MeshInstance3D" parent="Chodba/Vybaveni_2" unique_id=1404917477]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, -0.21)
+transform = Transform3D(-0.9995499, 0, 0.02999872, 0, 1, 0, -0.02999872, 0, -0.9995499, -0.0044989586, 0.62, 0.08993244)
 material_override = SubResource("StandardMaterial3D_l5mtc")
 mesh = SubResource("BoxMesh_iseex")
 
 [node name="@MeshInstance3D@440" type="MeshInstance3D" parent="Chodba/Vybaveni_2" unique_id=1306828316]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, -0.21)
+transform = Transform3D(-0.9995499, 0, 0.02999872, 0, 1, 0, -0.02999872, 0, -0.9995499, -0.0044989586, 0.76, 0.08993244)
 material_override = SubResource("StandardMaterial3D_l5mtc")
 mesh = SubResource("BoxMesh_feo22")
 
 [node name="@MeshInstance3D@441" type="MeshInstance3D" parent="Chodba/Vybaveni_2" unique_id=1258588913]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.225, 0.12)
+transform = Transform3D(-0.9995499, 0, 0.02999872, 0, 1, 0, -0.02999872, 0, -0.9995499, 0.58513975, 0.225, -0.2225194)
 material_override = SubResource("StandardMaterial3D_wgjnr")
 mesh = SubResource("BoxMesh_oafg2")
 
 [node name="@MeshInstance3D@442" type="MeshInstance3D" parent="Chodba/Vybaveni_2" unique_id=560398941]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.45, -0.2)
+transform = Transform3D(-0.9995499, 0, 0.02999872, 0, 1, 0, -0.02999872, 0, -0.9995499, 0.57554007, 0.45, 0.09733629)
 material_override = SubResource("StandardMaterial3D_wgjnr")
 mesh = SubResource("BoxMesh_hwer0")
 
 [node name="@MeshInstance3D@443" type="MeshInstance3D" parent="Chodba/Vybaveni_2" unique_id=1993476741]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 0.42, -0.04)
+transform = Transform3D(-0.9995499, 0, 0.02999872, 0, 1, 0, -0.02999872, 0, -0.9995499, 0.5803399, 0.42, -0.06259155)
 material_override = SubResource("StandardMaterial3D_wgjnr")
 mesh = SubResource("BoxMesh_j5v2q")
 
 [node name="@MeshInstance3D@444" type="MeshInstance3D" parent="Chodba/Vybaveni_2" unique_id=188856417]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.225, 0.12)
+transform = Transform3D(-0.9995499, 0, 0.02999872, 0, 1, 0, -0.02999872, 0, -0.9995499, -0.57433796, 0.225, -0.25731802)
 material_override = SubResource("StandardMaterial3D_wgjnr")
 mesh = SubResource("BoxMesh_c0ibp")
 
 [node name="@MeshInstance3D@445" type="MeshInstance3D" parent="Chodba/Vybaveni_2" unique_id=136787319]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.45, -0.2)
+transform = Transform3D(-0.9995499, 0, 0.02999872, 0, 1, 0, -0.02999872, 0, -0.9995499, -0.58393764, 0.45, 0.06253767)
 material_override = SubResource("StandardMaterial3D_wgjnr")
 mesh = SubResource("BoxMesh_sen1e")
 
 [node name="@MeshInstance3D@446" type="MeshInstance3D" parent="Chodba/Vybaveni_2" unique_id=2045187079]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.42, -0.04)
+transform = Transform3D(-0.9995499, 0, 0.02999872, 0, 1, 0, -0.02999872, 0, -0.9995499, -0.5791378, 0.42, -0.097390175)
 material_override = SubResource("StandardMaterial3D_wgjnr")
 mesh = SubResource("BoxMesh_a1no5")
 
@@ -7820,12 +7743,12 @@ mesh = SubResource("BoxMesh_jgn5a")
 shape = SubResource("BoxShape3D_j0usw")
 
 [node name="Kvadr_44" type="MeshInstance3D" parent="Chodba" unique_id=1197087940]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.35, 2.355)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.35, 2.3479366)
 material_override = SubResource("StandardMaterial3D_77xc5")
 mesh = SubResource("BoxMesh_2f0ka")
 
 [node name="Trubka_17" type="MeshInstance3D" parent="Chodba" unique_id=2124277661]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 1.5, 1.35, 2.32)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 1.5, 1.35, 2.2605782)
 material_override = SubResource("StandardMaterial3D_x2iyh")
 mesh = SubResource("CylinderMesh_r0a8f")
 
@@ -7875,7 +7798,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3, 0, 2.5)
 [node name="@Node3D@462" type="Node3D" parent="Chodba/Vybaveni_3" unique_id=1718689996]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015761048, -1.08372715e-05, 0.08928418)
 
-[node name="vase" type="Node3D" parent="Chodba/Vybaveni_3/@Node3D@462" unique_id=1382420918 instance=ExtResource("74_xvjmr")]
+[node name="vase" parent="Chodba/Vybaveni_3/@Node3D@462" unique_id=1382420918 instance=ExtResource("74_xvjmr")]
+transform = Transform3D(0.8226578, 0, 0, 0, 0.87816834, 0, 0, 0, 0.7466835, 2.3008394, 0.68012035, 1.627342)
 
 [node name="Vybaveni_4" type="Node3D" parent="Chodba" unique_id=945994486]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.1, 0, 4.35)
@@ -8674,7 +8598,7 @@ mesh = SubResource("CylinderMesh_8v62f")
 [node name="Vybaveni_16" type="Node3D" parent="Pokoj_10" unique_id=725555155]
 transform = Transform3D(-4.3493014e-08, -0.9950042, 0.09983342, 1, -4.371139e-08, 0, 4.3638573e-09, 0.09983342, 0.9950042, -1.0527741, 0.8969689, 6.5934234)
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_10/Vybaveni_16" unique_id=1806589264 instance=ExtResource("24_un3aw")]
+[node name="Sketchfab_Scene" parent="Pokoj_10/Vybaveni_16" unique_id=1806589264 instance=ExtResource("24_un3aw")]
 transform = Transform3D(0.0095, 0, 0, 0, 0.0095, 0, 0, 0, 0.0095, 0, 0, 0)
 
 [node name="Podlaha_Strop_33" type="MeshInstance3D" parent="Pokoj_10" unique_id=1706698702]
@@ -8692,7 +8616,7 @@ transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.939
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_10/Vybaveni_17" unique_id=2103950624 instance=ExtResource("28_31jj2")]
+[node name="Sketchfab_Scene" parent="Pokoj_10/Vybaveni_17" unique_id=2103950624 instance=ExtResource("28_31jj2")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 
 [node name="Vybaveni_18" type="Node3D" parent="Pokoj_10" unique_id=1541621005]
@@ -8811,24 +8735,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8549513, 0.0010064681, 4.89
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_10/Vybaveni_24" unique_id=874556301 instance=ExtResource("38_8ailq")]
-transform = Transform3D(0.0085, 0, 0, 0, 0.0085, 0, 0, 0, 0.0085, 0, 0, 0)
+[node name="Sketchfab_Scene" parent="Pokoj_10/Vybaveni_24" unique_id=874556301 instance=ExtResource("38_8ailq")]
+transform = Transform3D(-0.008498708, 0, 0.0001481965, 0, 0.0085, 0, -0.0001481965, 0, -0.008498708, 2.801838, -0.0115578165, 2.2319493)
 
 [node name="Vybaveni_25" type="Node3D" parent="Pokoj_10" unique_id=1504113174]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8549513, 0.0010064681, 5.748775)
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_10/Vybaveni_25" unique_id=1984943886 instance=ExtResource("38_8ailq")]
-transform = Transform3D(0.0085, 0, 0, 0, 0.0085, 0, 0, 0, 0.0085, 0, 0, 0)
+[node name="Sketchfab_Scene" parent="Pokoj_10/Vybaveni_25" unique_id=1984943886 instance=ExtResource("38_8ailq")]
+transform = Transform3D(-0.008498708, 0, 0.0001481965, 0, 0.0085, 0, -0.0001481965, 0, -0.008498708, 2.8166575, -0.0115578165, 0.53207874)
 
 [node name="Vybaveni_26" type="Node3D" parent="Pokoj_10" unique_id=560196371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8549513, 0.0010064681, 6.598775)
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Pokoj_10/Vybaveni_26" unique_id=928535229 instance=ExtResource("38_8ailq")]
-transform = Transform3D(0.0085, 0, 0, 0, 0.0085, 0, 0, 0, 0.0085, 0, 0, 0)
+[node name="Sketchfab_Scene" parent="Pokoj_10/Vybaveni_26" unique_id=928535229 instance=ExtResource("38_8ailq")]
+transform = Transform3D(-0.008498708, 0, 0.0001481965, 0, 0.0085, 0, -0.0001481965, 0, -0.008498708, 2.8314772, -0.0115578165, -1.1677918)
 
 [node name="WC_umyvarna" type="Node3D" parent="." unique_id=1137537833]
 
@@ -9120,7 +9044,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.49
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="toilet" type="Node3D" parent="WC_umyvarna/toilet" unique_id=1216981643 instance=ExtResource("81_ofclx")]
+[node name="toilet" parent="WC_umyvarna/toilet" unique_id=1216981643 instance=ExtResource("81_ofclx")]
 
 [node name="Trubka_48" type="MeshInstance3D" parent="WC_umyvarna" unique_id=1396994092]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.8, 8.28)
@@ -9144,7 +9068,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.49
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="toilet" type="Node3D" parent="WC_umyvarna/Vybaveni_21" unique_id=425954877 instance=ExtResource("81_ofclx")]
+[node name="toilet" parent="WC_umyvarna/Vybaveni_21" unique_id=425954877 instance=ExtResource("81_ofclx")]
 
 [node name="Trubka_49" type="MeshInstance3D" parent="WC_umyvarna" unique_id=1215148060]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 1.8, 8.28)
@@ -9169,7 +9093,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.49
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="toilet" type="Node3D" parent="WC_umyvarna/Vybaveni_22" unique_id=972863243 instance=ExtResource("81_ofclx")]
+[node name="toilet" parent="WC_umyvarna/Vybaveni_22" unique_id=972863243 instance=ExtResource("81_ofclx")]
 
 [node name="Trubka_50" type="MeshInstance3D" parent="WC_umyvarna" unique_id=455714640]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 1.8, 8.28)
@@ -9186,14 +9110,14 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.97
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="urinal" type="Node3D" parent="WC_umyvarna/urinal" unique_id=1498564244 instance=ExtResource("82_mgnw1")]
+[node name="urinal" parent="WC_umyvarna/urinal" unique_id=1498564244 instance=ExtResource("82_mgnw1")]
 
 [node name="Vybaveni_23" type="Node3D" parent="WC_umyvarna" unique_id=1955147506]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.976195, 0.6789123, 5.65)
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="urinal" type="Node3D" parent="WC_umyvarna/Vybaveni_23" unique_id=96288603 instance=ExtResource("82_mgnw1")]
+[node name="urinal" parent="WC_umyvarna/Vybaveni_23" unique_id=96288603 instance=ExtResource("82_mgnw1")]
 
 [node name="Kvadr_94" type="MeshInstance3D" parent="WC_umyvarna" unique_id=775658979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.02, 1.447562, 5.15)
@@ -9439,14 +9363,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 0, 4.985194)
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Sesterna/Vybaveni_27" unique_id=1535681441 instance=ExtResource("28_31jj2")]
+[node name="Sketchfab_Scene" parent="Sesterna/Vybaveni_27" unique_id=1535681441 instance=ExtResource("28_31jj2")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 
 [node name="Vybaveni_28" type="Node3D" parent="Sesterna" unique_id=725738987]
 transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, 10.383514, 0.79713666, 5.0434947)
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Sesterna/Vybaveni_28" unique_id=1034182107 instance=ExtResource("29_t31mm")]
-transform = Transform3D(0.0021, 0, 0, 0, 0.0021, 0, 0, 0, 0.0021, 0, 0, 0)
+[node name="Sketchfab_Scene" parent="Sesterna/Vybaveni_28" unique_id=1034182107 instance=ExtResource("29_t31mm")]
+transform = Transform3D(-0.0015750236, 0, -0.0013889916, 0, 0.0021, 0, 0.0013889916, 0, -0.0015750236, -0.045586586, 0, 0.22280812)
 
 [node name="Vybaveni_29" type="Node3D" parent="Sesterna" unique_id=1196733944]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.9, 0, 5.6)
@@ -9580,7 +9504,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.8,
 [node name="@Node3D@1483" type="Node3D" parent="Sesterna/Vybaveni_31" unique_id=1184499399]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0861626e-05, 0.0010679016, 2.9802322e-08)
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Sesterna/Vybaveni_31/@Node3D@1483" unique_id=1090425287 instance=ExtResource("86_ajhwv")]
+[node name="Sketchfab_Scene" parent="Sesterna/Vybaveni_31/@Node3D@1483" unique_id=1090425287 instance=ExtResource("86_ajhwv")]
 
 [node name="Svetlo_3" type="OmniLight3D" parent="Sesterna" unique_id=1413848974]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 1.2, 5)
@@ -9588,11 +9512,6 @@ light_color = Color(1, 0.72, 0.42, 1)
 light_energy = 0.6
 shadow_enabled = true
 omni_range = 2.6
-
-[node name="Trubka_52" type="MeshInstance3D" parent="Sesterna" unique_id=701883846]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 1.05, 5)
-material_override = SubResource("StandardMaterial3D_mi5hq")
-mesh = SubResource("CylinderMesh_x144r")
 
 [node name="Trubka_53" type="MeshInstance3D" parent="Sesterna" unique_id=1895121050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 0.9, 5)
@@ -10980,7 +10899,7 @@ material_override = SubResource("StandardMaterial3D_qp21m")
 mesh = SubResource("BoxMesh_t5s6l")
 
 [node name="@MeshInstance3D@1789" type="MeshInstance3D" parent="Spolecenska_mistnost/Vybaveni_37" unique_id=686983747]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0.0056396723)
 material_override = SubResource("StandardMaterial3D_m5cph")
 mesh = SubResource("BoxMesh_ue8xn")
 
@@ -11019,13 +10938,13 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 20.8
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Spolecenska_mistnost/Vybaveni_38" unique_id=1940879867 instance=ExtResource("34_dw5w0")]
+[node name="Sketchfab_Scene" parent="Spolecenska_mistnost/Vybaveni_38" unique_id=1940879867 instance=ExtResource("34_dw5w0")]
 transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 0, 0, 0)
 
 [node name="Vybaveni_39" type="Node3D" parent="Spolecenska_mistnost" unique_id=1249098263]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 20.8, 0.8109326, 8.122175)
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Spolecenska_mistnost/Vybaveni_39" unique_id=1840205182 instance=ExtResource("35_5mloe")]
+[node name="Sketchfab_Scene" parent="Spolecenska_mistnost/Vybaveni_39" unique_id=1840205182 instance=ExtResource("35_5mloe")]
 transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
 
 [node name="Vybaveni_40" type="Node3D" parent="Spolecenska_mistnost" unique_id=155174768]
@@ -11033,7 +10952,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 20.7
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Spolecenska_mistnost/Vybaveni_40" unique_id=1790045548 instance=ExtResource("36_2faxn")]
+[node name="Sketchfab_Scene" parent="Spolecenska_mistnost/Vybaveni_40" unique_id=1790045548 instance=ExtResource("36_2faxn")]
 transform = Transform3D(0.72, 0, 0, 0, 0.72, 0, 0, 0, 0.72, 0, 0, 0)
 
 [node name="Vybaveni_41" type="Node3D" parent="Spolecenska_mistnost" unique_id=1786063353]
@@ -11127,7 +11046,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.6
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Spolecenska_mistnost/Vybaveni_43" unique_id=60229857 instance=ExtResource("28_31jj2")]
+[node name="Sketchfab_Scene" parent="Spolecenska_mistnost/Vybaveni_43" unique_id=60229857 instance=ExtResource("28_31jj2")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 
 [node name="Vybaveni_44" type="Node3D" parent="Spolecenska_mistnost" unique_id=1458472840]
@@ -11221,7 +11140,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.6
 metadata/body = Object(StaticBody3D,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","transform":Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0),"rotation_edit_mode":0,"rotation_order":2,"top_level":false,"visible":true,"visibility_parent":NodePath(""),"disable_mode":0,"collision_layer":1,"collision_mask":1,"collision_priority":1.0,"input_ray_pickable":true,"input_capture_on_drag":false,"axis_lock_linear_x":false,"axis_lock_linear_y":false,"axis_lock_linear_z":false,"axis_lock_angular_x":false,"axis_lock_angular_y":false,"axis_lock_angular_z":false,"physics_material_override":null,"constant_linear_velocity":Vector3(0, 0, 0),"constant_angular_velocity":Vector3(0, 0, 0),"script":null)
 
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Spolecenska_mistnost/Vybaveni_46" unique_id=1498694748 instance=ExtResource("28_31jj2")]
+[node name="Sketchfab_Scene" parent="Spolecenska_mistnost/Vybaveni_46" unique_id=1498694748 instance=ExtResource("28_31jj2")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 
 [node name="Vybaveni_47" type="Node3D" parent="Spolecenska_mistnost" unique_id=1521984405]
@@ -11512,7 +11431,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.5
 [node name="@Node3D@1905" type="Node3D" parent="Spolecenska_mistnost/Vybaveni_51" unique_id=1373622182]
 transform = Transform3D(1.0677644, 0, 0, 0, 1.0677644, 0, 0, 0, 1.0677644, 4.8620296, 0.0020160982, -3.1064458)
 
-[node name="vending" type="Node3D" parent="Spolecenska_mistnost/Vybaveni_51/@Node3D@1905" unique_id=801601843 instance=ExtResource("91_7q3uu")]
+[node name="vending" parent="Spolecenska_mistnost/Vybaveni_51/@Node3D@1905" unique_id=801601843 instance=ExtResource("91_7q3uu")]
 
 [node name="Vybaveni_52" type="Node3D" parent="Spolecenska_mistnost" unique_id=337498585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, -1.4)
@@ -11520,7 +11439,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, -1.4)
 [node name="@Node3D@1909" type="Node3D" parent="Spolecenska_mistnost/Vybaveni_52" unique_id=1878439432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015761048, -1.08372715e-05, 0.08928418)
 
-[node name="vase" type="Node3D" parent="Spolecenska_mistnost/Vybaveni_52/@Node3D@1909" unique_id=1634945039 instance=ExtResource("74_xvjmr")]
+[node name="vase" parent="Spolecenska_mistnost/Vybaveni_52/@Node3D@1909" unique_id=1634945039 instance=ExtResource("74_xvjmr")]
 
 [node name="Vybaveni_53" type="Node3D" parent="Spolecenska_mistnost" unique_id=920123662]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 0, 7.9)
@@ -11528,7 +11447,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8, 0, 7.9)
 [node name="@Node3D@1911" type="Node3D" parent="Spolecenska_mistnost/Vybaveni_53" unique_id=1733393187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015761048, -1.08372715e-05, 0.08928418)
 
-[node name="vase" type="Node3D" parent="Spolecenska_mistnost/Vybaveni_53/@Node3D@1911" unique_id=954550201 instance=ExtResource("74_xvjmr")]
+[node name="vase" parent="Spolecenska_mistnost/Vybaveni_53/@Node3D@1911" unique_id=954550201 instance=ExtResource("74_xvjmr")]
 
 [node name="Kvadr_119" type="MeshInstance3D" parent="Spolecenska_mistnost" unique_id=27721541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 1.75, 8.385)
@@ -11692,12 +11611,12 @@ transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90
 [node name="multimeter" type="Node3D" parent="Venku" unique_id=1020286405]
 transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 37.567005, 0.844645, -72.14875)
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Venku/multimeter" unique_id=6825938 instance=ExtResource("93_ldyjh")]
+[node name="Sketchfab_Scene" parent="Venku/multimeter" unique_id=6825938 instance=ExtResource("93_ldyjh")]
 
 [node name="Vybaveni_19" type="Node3D" parent="Venku" unique_id=43429336]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 7.445488, 0.0949019, -71.7094)
 
-[node name="Sketchfab_Scene" type="Node3D" parent="Venku/Vybaveni_19" unique_id=1796756485 instance=ExtResource("93_ldyjh")]
+[node name="Sketchfab_Scene" parent="Venku/Vybaveni_19" unique_id=1796756485 instance=ExtResource("93_ldyjh")]
 
 [node name="Obloha" type="MeshInstance3D" parent="Venku" unique_id=36300491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.9, -18)
