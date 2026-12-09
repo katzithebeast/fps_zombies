@@ -27,7 +27,7 @@ func _work(port: int, generation: int) -> void:
 		var gateway := upnp.get_gateway()
 		if gateway and gateway.is_valid_gateway():
 			address = upnp.query_external_address()
-			mapped = upnp.add_port_mapping(port, port, "Hladina multiplayer", "UDP", 3600) == UPNP.UPNP_RESULT_SUCCESS
+			mapped = upnp.add_port_mapping(port, port, "What They Left Behind multiplayer", "UDP", 3600) == UPNP.UPNP_RESULT_SUCCESS
 			if mapped:
 				message = "UPnP: UDP port otevřen. Připojení z internetu závisí také na poskytovateli."
 	_report.call_deferred(generation, address, message)
@@ -36,7 +36,7 @@ func _work(port: int, generation: int) -> void:
 		var renew_at := Time.get_ticks_msec() + 1800000
 		while not _stop.try_wait():
 			if Time.get_ticks_msec() >= renew_at:
-				var renewed := upnp.add_port_mapping(port, port, "Hladina multiplayer", "UDP", 3600) == UPNP.UPNP_RESULT_SUCCESS
+				var renewed := upnp.add_port_mapping(port, port, "What They Left Behind multiplayer", "UDP", 3600) == UPNP.UPNP_RESULT_SUCCESS
 				renew_at = Time.get_ticks_msec() + (1800000 if renewed else 60000)
 				if not renewed:
 					_report.call_deferred(generation, address, "UPnP se nepodařilo obnovit. Ověř router nebo použij ruční UDP přesměrování / VPN.")

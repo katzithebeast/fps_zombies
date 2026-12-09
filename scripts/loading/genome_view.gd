@@ -114,7 +114,7 @@ func _draw_frame() -> void:
 	var pct := int(round(clampf(progress, 0.0, 1.0) * 100.0))
 	_glow_text(_mono, Vector2(60, 92), "VZOREK 07 · UTOPENEC", 24, DIM, HORIZONTAL_ALIGNMENT_LEFT)
 	_glow_text(_mono, Vector2(W - 60, 92), "MUTACE %s %%" % String.num(pct * 0.031, 1).replace(".", ","), 24, DIM, HORIZONTAL_ALIGNMENT_RIGHT)
-	_glow_text(_bold, Vector2(60, 668), "H L A D I N A", 40, Color(0.66, 0.94, 0.72), HORIZONTAL_ALIGNMENT_LEFT)
+	_glow_text(_bold, Vector2(60, 668), "WHAT THEY LEFT BEHIND", 38, Color(0.66, 0.94, 0.72), HORIZONTAL_ALIGNMENT_LEFT)
 	_glow_text(_mono, Vector2(W - 60, 668), "%d %%%s" % [pct, "_" if f % 20 < 10 else " "], 34, GREEN, HORIZONTAL_ALIGNMENT_RIGHT)
 
 func _glow_text(font: Font, pos: Vector2, text: String, fs: int, col: Color, align: HorizontalAlignment) -> void:

@@ -1,6 +1,6 @@
 extends Node3D
 const Props := preload("res://scripts/props.gd")
-## HLADINA: poolrooms tech demo. Celá úroveň se staví v kódu (žádné externí modely).
+## What They Left Behind (dříve Hladina): poolrooms tech demo. Celá úroveň se staví v kódu (žádné externí modely).
 ## Rozměry jsou v metrech, hladina vody je v y = 0.
 
 const WATER_Y := 0.0

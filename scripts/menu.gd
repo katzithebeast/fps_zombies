@@ -77,8 +77,8 @@ func _ready() -> void:
 	_main_box.add_theme_constant_override("separation", 14)
 	_root.add_child(_main_box)
 	_title = Label.new()
-	_title.text = "HLADINA"
-	_title.add_theme_font_size_override("font_size", 96)
+	_title.text = "WHAT THEY LEFT BEHIND"
+	_title.add_theme_font_size_override("font_size", 72)
 	_main_box.add_child(_title)
 	_sub = Label.new()
 	_sub.text = "Y O U   A R E   N O T   A L O N E   D O W N   H E R E"

@@ -1473,7 +1473,7 @@ func _ending() -> void:
 	text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	text.add_theme_font_size_override("font_size", 34)
 	text.modulate.a = 0.0
-	text.text = "H L A D I N A\n\n\nPřežil jsi %d kol.\nZabití: %d\n\nNejsi první Lantern.\nA nebudeš poslední." % [int(mode.round_now), int(mode.kills)]
+	text.text = "WHAT THEY LEFT BEHIND\n\n\nPřežil jsi %d kol.\nZabití: %d\n\nNejsi první Lantern.\nA nebudeš poslední." % [int(mode.round_now), int(mode.kills)]
 	_end_layer.add_child(text)
 	var tw := create_tween()
 	tw.tween_property(fade, "color:a", 1.0, 3.0)

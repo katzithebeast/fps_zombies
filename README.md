@@ -1,4 +1,4 @@
-# HLADINA: poolrooms tech demo (Godot 4.7, Forward+)
+# WHAT THEY LEFT BEHIND (dříve Hladina): co-op zombie FPS (Godot 4.7, Forward+)
 
 ## Spuštění
 - **SPUSTIT_HRU.bat**: při prvním spuštění naimportuje textury a zvuky (minuta až dvě), pak spustí hru.

@@ -251,7 +251,7 @@ func _summary(systems: Array) -> String:
 	var n:=times.size()
 	var p99: float=times[int(n*0.99)] if n>0 else 0.0
 	var p50: float=times[int(n*0.5)] if n>0 else 0.0
-	out.append("HLADINA – záznam výkonu  (%s)" % Time.get_datetime_string_from_system())
+	out.append("WHAT THEY LEFT BEHIND – záznam výkonu  (%s)" % Time.get_datetime_string_from_system())
 	out.append("Délka %.0f s, %d snímků, okno %s" % [_rows[-1].t,n,str(get_viewport().get_visible_rect().size)])
 	out.append("")
 	out.append("CELKEM")
